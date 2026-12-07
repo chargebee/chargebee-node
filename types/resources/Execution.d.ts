@@ -7,6 +7,5 @@ declare module 'chargebee' {
     created_at: number;
     result?: any;
     error_detail?: any;
-    revision_version?: number;
   }
 }

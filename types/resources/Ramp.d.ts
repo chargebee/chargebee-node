@@ -93,6 +93,7 @@ declare module 'chargebee' {
       charge_once?: boolean;
       charge_on_option?: 'immediately' | 'on_event';
       description?: string;
+      proration_type?: 'full_term' | 'partial_term' | 'none';
       charge_on_event?:
         | 'subscription_trial_start'
         | 'plan_activation'
@@ -116,6 +117,7 @@ declare module 'chargebee' {
       charge_once?: boolean;
       charge_on_option?: 'immediately' | 'on_event';
       description?: string;
+      proration_type?: 'full_term' | 'partial_term' | 'none';
       charge_on_event?:
         | 'subscription_trial_start'
         | 'plan_activation'
@@ -129,6 +131,7 @@ declare module 'chargebee' {
     export interface DiscountsToAdd {
       id: string;
       invoice_name?: string;
+      description?: string;
       type: 'fixed_amount' | 'percentage' | 'offer_quantity';
       percentage?: number;
       amount?: number;
@@ -228,6 +231,7 @@ declare module 'chargebee' {
       charge_once?: boolean;
       charge_on_option?: ChargeOnOptionEnum;
       description?: string;
+      proration_type?: ProrationTypeEnum;
     }
     export interface CouponsToAddCreateForSubscriptionInputParam {
       coupon_id?: string;
@@ -256,6 +260,7 @@ declare module 'chargebee' {
       charge_once?: boolean;
       charge_on_option?: ChargeOnOptionEnum;
       description?: string;
+      proration_type?: ProrationTypeEnum;
     }
     export interface DiscountsToAddCreateForSubscriptionInputParam {
       apply_on: ApplyOnEnum;
@@ -267,6 +272,7 @@ declare module 'chargebee' {
       period_unit?: PeriodUnitEnum;
       included_in_mrr?: boolean;
       item_price_id?: string;
+      description?: string;
     }
     export interface BillingConfigurationUpdateInputParam {
       po_number?: string;
@@ -289,6 +295,7 @@ declare module 'chargebee' {
       charge_once?: boolean;
       charge_on_option?: ChargeOnOptionEnum;
       description?: string;
+      proration_type?: ProrationTypeEnum;
     }
     export interface CouponsToAddUpdateInputParam {
       coupon_id?: string;
@@ -317,6 +324,7 @@ declare module 'chargebee' {
       charge_once?: boolean;
       charge_on_option?: ChargeOnOptionEnum;
       description?: string;
+      proration_type?: ProrationTypeEnum;
     }
     export interface DiscountsToAddUpdateInputParam {
       apply_on: ApplyOnEnum;
@@ -328,6 +336,7 @@ declare module 'chargebee' {
       period_unit?: PeriodUnitEnum;
       included_in_mrr?: boolean;
       item_price_id?: string;
+      description?: string;
     }
   }
 }

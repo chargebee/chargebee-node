@@ -45,6 +45,14 @@ export type CreateCouponBody = z.infer<typeof CreateCouponBodySchema>;
 //Coupon.createForItems
 
 const CreateForItemsCouponMetaDataSchema = z.looseObject({});
+const CreateForItemsCouponAccountingDetailSchema = z.object({
+  sku: z.string().max(100).optional(),
+  accounting_code: z.string().max(100).optional(),
+  accounting_category1: z.string().max(100).optional(),
+  accounting_category2: z.string().max(100).optional(),
+  accounting_category3: z.string().max(100).optional(),
+  accounting_category4: z.string().max(100).optional(),
+});
 const CreateForItemsCouponItemConstraintsItemSchema = z.object({
   constraint: z.enum(['none', 'all', 'specific', 'criteria']),
   item_type: z.enum(['plan', 'addon', 'charge']),
@@ -125,6 +133,7 @@ const CreateForItemsCouponBodySchema = z.looseObject({
   period: z.number().int().min(1).optional(),
   period_unit: z.enum(['day', 'week', 'month', 'year']).optional(),
   status: z.enum(['active', 'archived']).optional(),
+  accounting_detail: CreateForItemsCouponAccountingDetailSchema.optional(),
   item_constraints: z
     .union([
       z.array(CreateForItemsCouponItemConstraintsItemSchema.optional()),
@@ -152,6 +161,14 @@ export type CreateForItemsCouponBody = z.infer<
 //Coupon.updateForItems
 
 const UpdateForItemsCouponMetaDataSchema = z.looseObject({});
+const UpdateForItemsCouponAccountingDetailSchema = z.object({
+  sku: z.string().max(100).optional(),
+  accounting_code: z.string().max(100).optional(),
+  accounting_category1: z.string().max(100).optional(),
+  accounting_category2: z.string().max(100).optional(),
+  accounting_category3: z.string().max(100).optional(),
+  accounting_category4: z.string().max(100).optional(),
+});
 const UpdateForItemsCouponItemConstraintsItemSchema = z.object({
   constraint: z.enum(['none', 'all', 'specific', 'criteria']),
   item_type: z.enum(['plan', 'addon', 'charge']),
@@ -232,6 +249,7 @@ const UpdateForItemsCouponBodySchema = z.looseObject({
   included_in_mrr: z.boolean().optional(),
   period: z.number().int().min(1).optional(),
   period_unit: z.enum(['day', 'week', 'month', 'year']).optional(),
+  accounting_detail: UpdateForItemsCouponAccountingDetailSchema.optional(),
   item_constraints: z
     .union([
       z.array(UpdateForItemsCouponItemConstraintsItemSchema.optional()),
@@ -468,13 +486,13 @@ const ListCouponCurrencyCodeSchema = z.object({
     .optional(),
 });
 const ListCouponApplicableItemPriceIdsSchema = z.object({
+  is: z.string().min(1).optional(),
   in: z
     .union([
       z.array(z.string().optional()),
       z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
     ])
     .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListCouponBodySchema = z.looseObject({
   limit: z.number().int().min(1).max(100).optional(),

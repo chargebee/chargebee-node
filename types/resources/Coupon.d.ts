@@ -37,6 +37,7 @@ declare module 'chargebee' {
     addon_ids?: string[];
     item_constraints?: Coupon.ItemConstraint[];
     item_constraint_criteria?: Coupon.ItemConstraintCriteria[];
+    accounting_detail?: Coupon.AccountingDetail;
     redemptions?: number;
     invoice_notes?: string;
     meta_data?: any;
@@ -142,6 +143,14 @@ declare module 'chargebee' {
       item_family_ids?: any[];
       item_price_periods?: any[];
     }
+    export interface AccountingDetail {
+      sku?: string;
+      accounting_code?: string;
+      accounting_category1?: string;
+      accounting_category2?: string;
+      accounting_category3?: string;
+      accounting_category4?: string;
+    }
     export interface CouponConstraint {
       entity_type: 'customer';
       type:
@@ -200,6 +209,7 @@ declare module 'chargebee' {
       period?: number;
       period_unit?: PeriodUnitEnum;
       status?: 'active' | 'archived';
+      accounting_detail?: AccountingDetailCreateForItemsInputParam;
       item_constraints?: ItemConstraintsCreateForItemsInputParam[];
       item_constraint_criteria?: ItemConstraintCriteriaCreateForItemsInputParam[];
       coupon_constraints?: CouponConstraintsCreateForItemsInputParam[];
@@ -224,6 +234,7 @@ declare module 'chargebee' {
       included_in_mrr?: boolean;
       period?: number;
       period_unit?: PeriodUnitEnum;
+      accounting_detail?: AccountingDetailUpdateForItemsInputParam;
       item_constraints?: ItemConstraintsUpdateForItemsInputParam[];
       item_constraint_criteria?: ItemConstraintCriteriaUpdateForItemsInputParam[];
       coupon_constraints?: CouponConstraintsUpdateForItemsInputParam[];
@@ -275,6 +286,15 @@ declare module 'chargebee' {
       id?: string;
       for_site_merging?: boolean;
     }
+    export interface AccountingDetailCreateForItemsInputParam {
+      sku?: string;
+      accounting_code?: string;
+      accounting_category1?: string;
+      accounting_category2?: string;
+      accounting_category3?: string;
+      accounting_category4?: string;
+    }
+
     export interface ItemConstraintCriteriaCreateForItemsInputParam {
       item_type?: 'plan' | 'addon' | 'charge';
       item_family_ids?: any;
@@ -295,6 +315,15 @@ declare module 'chargebee' {
       item_type: 'plan' | 'addon' | 'charge';
       item_price_ids?: any;
     }
+    export interface AccountingDetailUpdateForItemsInputParam {
+      sku?: string;
+      accounting_code?: string;
+      accounting_category1?: string;
+      accounting_category2?: string;
+      accounting_category3?: string;
+      accounting_category4?: string;
+    }
+
     export interface ItemConstraintCriteriaUpdateForItemsInputParam {
       item_type?: 'plan' | 'addon' | 'charge';
       item_family_ids?: any;

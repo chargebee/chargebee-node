@@ -82,7 +82,6 @@ const CreateUsingTempTokenPaymentSourceBodySchema = z.looseObject({
   ]),
   tmp_token: z.string().max(65000),
   issuing_country: z.string().max(50).optional(),
-  brand_id: z.string().max(50).optional(),
   replace_primary_payment_source: z.boolean().default(false).optional(),
   additional_information:
     CreateUsingTempTokenPaymentSourceAdditionalInformationSchema.optional(),
@@ -158,7 +157,6 @@ const CreateUsingPermanentTokenPaymentSourceBillingAddressSchema = z.object({
 });
 const CreateUsingPermanentTokenPaymentSourceBodySchema = z.looseObject({
   customer_id: z.string().max(50),
-  brand_id: z.string().max(50).optional(),
   type: z.enum([
     'card',
     'paypal_express_checkout',
@@ -254,7 +252,6 @@ export type CreateUsingPermanentTokenPaymentSourceBody = z.infer<
 
 const CreateUsingTokenPaymentSourceBodySchema = z.looseObject({
   customer_id: z.string().max(50),
-  brand_id: z.string().max(50).optional(),
   replace_primary_payment_source: z.boolean().default(false).optional(),
   token_id: z.string().max(40),
 });
@@ -352,7 +349,6 @@ const CreateUsingPaymentIntentPaymentSourcePaymentIntentSchema = z.object({
 });
 const CreateUsingPaymentIntentPaymentSourceBodySchema = z.looseObject({
   customer_id: z.string().max(50),
-  brand_id: z.string().max(50).optional(),
   replace_primary_payment_source: z.boolean().default(false).optional(),
   payment_intent:
     CreateUsingPaymentIntentPaymentSourcePaymentIntentSchema.optional(),
@@ -376,7 +372,6 @@ const CreateVoucherPaymentSourcePaymentSourceVoucherPaymentSourceSchema =
   });
 const CreateVoucherPaymentSourcePaymentSourceBodySchema = z.looseObject({
   customer_id: z.string().max(50),
-  brand_id: z.string().max(50).optional(),
   voucher_payment_source:
     CreateVoucherPaymentSourcePaymentSourceVoucherPaymentSourceSchema.optional(),
 });
@@ -411,7 +406,6 @@ const CreateCardPaymentSourceCardSchema = z.object({
 });
 const CreateCardPaymentSourceBodySchema = z.looseObject({
   customer_id: z.string().max(50),
-  brand_id: z.string().max(50).optional(),
   replace_primary_payment_source: z.boolean().default(false).optional(),
   card: CreateCardPaymentSourceCardSchema.optional(),
 });
@@ -446,7 +440,6 @@ const CreateBankAccountPaymentSourceBankAccountSchema = z.object({
 });
 const CreateBankAccountPaymentSourceBodySchema = z.looseObject({
   customer_id: z.string().max(50),
-  brand_id: z.string().max(50).optional(),
   issuing_country: z.string().max(50).optional(),
   replace_primary_payment_source: z.boolean().default(false).optional(),
   bank_account: CreateBankAccountPaymentSourceBankAccountSchema.optional(),

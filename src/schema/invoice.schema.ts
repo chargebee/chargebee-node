@@ -2302,22 +2302,22 @@ export type PdfInvoiceBody = z.infer<typeof PdfInvoiceBodySchema>;
 //Invoice.listPaymentReferenceNumbers
 
 const ListPaymentReferenceNumbersInvoiceIdSchema = z.object({
+  is: z.string().min(1).optional(),
   in: z
     .union([
       z.array(z.string().optional()),
       z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
     ])
     .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListPaymentReferenceNumbersInvoiceNumberSchema = z.object({
+  is: z.string().min(1).optional(),
   in: z
     .union([
       z.array(z.string().optional()),
       z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
     ])
     .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListPaymentReferenceNumbersInvoicePaymentReferenceNumberSchema = z.object(
   {

@@ -34,7 +34,6 @@ declare module 'chargebee' {
     network_transaction_reference?: PaymentSource.NetworkTransactionReference;
     deleted: boolean;
     business_entity_id?: string;
-    brand_id?: string;
   }
 
   export namespace PaymentSource {
@@ -318,7 +317,7 @@ declare module 'chargebee' {
     }
     export interface NetworkTransactionReference {
       original_network_transaction_id?: string;
-      transaction_link_id?: string;
+      original_mastercard_transaction_link_id?: string;
     }
     // REQUEST PARAMS
     //---------------
@@ -329,13 +328,11 @@ declare module 'chargebee' {
       type: TypeEnum;
       tmp_token: string;
       issuing_country?: string;
-      brand_id?: string;
       replace_primary_payment_source?: boolean;
       additional_information?: any;
     }
     export interface CreateUsingPermanentTokenInputParam {
       customer_id: string;
-      brand_id?: string;
       type: TypeEnum;
       gateway_account_id?: string;
       reference_id?: string;
@@ -353,30 +350,25 @@ declare module 'chargebee' {
     }
     export interface CreateUsingTokenInputParam {
       customer_id: string;
-      brand_id?: string;
       replace_primary_payment_source?: boolean;
       token_id: string;
     }
     export interface CreateUsingPaymentIntentInputParam {
       customer_id: string;
-      brand_id?: string;
       replace_primary_payment_source?: boolean;
       payment_intent?: PaymentIntentCreateUsingPaymentIntentInputParam;
     }
     export interface CreateVoucherPaymentSourceInputParam {
       customer_id: string;
-      brand_id?: string;
       voucher_payment_source?: VoucherPaymentSourceCreateVoucherPaymentSourceInputParam;
     }
     export interface CreateCardInputParam {
       customer_id: string;
-      brand_id?: string;
       replace_primary_payment_source?: boolean;
       card?: CardCreateCardInputParam;
     }
     export interface CreateBankAccountInputParam {
       customer_id: string;
-      brand_id?: string;
       issuing_country?: string;
       replace_primary_payment_source?: boolean;
       bank_account?: BankAccountCreateBankAccountInputParam;

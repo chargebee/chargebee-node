@@ -7,15 +7,18 @@ import { z } from 'zod';
 //Entitlement.list
 
 const ListEntitlementFeatureIdSchema = z.object({
+  is: z.string().min(1).optional(),
   in: z
     .union([
       z.array(z.string().optional()),
       z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
     ])
     .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListEntitlementEntityTypeSchema = z.object({
+  is: z
+    .enum(['plan', 'addon', 'charge', 'plan_price', 'addon_price'])
+    .optional(),
   in: z
     .union([
       z.array(
@@ -26,18 +29,15 @@ const ListEntitlementEntityTypeSchema = z.object({
       z.enum(['plan', 'addon', 'charge', 'plan_price', 'addon_price']),
     ])
     .optional(),
-  is: z
-    .enum(['plan', 'addon', 'charge', 'plan_price', 'addon_price'])
-    .optional(),
 });
 const ListEntitlementEntityIdSchema = z.object({
+  is: z.string().min(1).optional(),
   in: z
     .union([
       z.array(z.string().optional()),
       z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
     ])
     .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListEntitlementBodySchema = z.looseObject({
   limit: z.number().int().min(1).max(100).optional(),

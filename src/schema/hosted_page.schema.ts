@@ -712,6 +712,7 @@ const CheckoutOneTimeForItemsHostedPageBodySchema = z.looseObject({
   redirect_url: z.string().max(250).optional(),
   cancel_url: z.string().max(250).optional(),
   pass_thru_content: z.string().max(2048).optional(),
+  allow_offline_payment_methods: z.boolean().optional(),
   customer: CheckoutOneTimeForItemsHostedPageCustomerSchema.optional(),
   invoice: CheckoutOneTimeForItemsHostedPageInvoiceSchema.optional(),
   card: CheckoutOneTimeForItemsHostedPageCardSchema.optional(),

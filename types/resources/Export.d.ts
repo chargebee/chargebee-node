@@ -88,6 +88,16 @@ declare module 'chargebee' {
         headers?: ChargebeeRequestHeader,
       ): Promise<ChargebeeResponse<ItemPricesResponse>>;
 
+      features(
+        input?: FeaturesInputParam,
+        headers?: ChargebeeRequestHeader,
+      ): Promise<ChargebeeResponse<FeaturesResponse>>;
+
+      entitlements(
+        input?: EntitlementsInputParam,
+        headers?: ChargebeeRequestHeader,
+      ): Promise<ChargebeeResponse<EntitlementsResponse>>;
+
       attachedItems(
         input?: AttachedItemsInputParam,
         headers?: ChargebeeRequestHeader,
@@ -166,6 +176,14 @@ declare module 'chargebee' {
     }
 
     export interface ItemPricesResponse {
+      export: Export;
+    }
+
+    export interface FeaturesResponse {
+      export: Export;
+    }
+
+    export interface EntitlementsResponse {
       export: Export;
     }
 
@@ -286,6 +304,12 @@ declare module 'chargebee' {
       business_entity_id?: filter.String;
       include_site_level_resources?: filter.Boolean;
       item_price?: ItemPriceItemPricesInputParam;
+    }
+    export interface FeaturesInputParam {
+      feature?: FeatureFeaturesInputParam;
+    }
+    export interface EntitlementsInputParam {
+      entitlement?: EntitlementEntitlementsInputParam;
     }
     export interface AttachedItemsInputParam {
       item_type?: filter.Enum;
@@ -602,6 +626,20 @@ declare module 'chargebee' {
       period_unit?: filter.Enum;
       period?: filter.Number;
       channel?: filter.Enum;
+    }
+
+    export interface FeatureFeaturesInputParam {
+      name?: filter.String;
+      id?: filter.String;
+      status?: filter.Enum;
+      type?: filter.Enum;
+      metered?: filter.Boolean;
+    }
+
+    export interface EntitlementEntitlementsInputParam {
+      feature_id?: filter.String;
+      entity_type?: filter.Enum;
+      entity_id?: filter.String;
     }
 
     export interface AttachedItemAttachedItemsInputParam {

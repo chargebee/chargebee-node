@@ -1154,6 +1154,12 @@ export interface RefundInitiatedContent {
   Card: import('chargebee').Card;
 }
 
+export interface RetrySegmentAssignedContent {
+  Invoice: import('chargebee').Invoice;
+
+  InvoiceRetryContext: import('chargebee').InvoiceRetryContext;
+}
+
 export interface RuleCreatedContent {
   Rule: import('chargebee').Rule;
 }
@@ -2094,6 +2100,8 @@ export type WebhookContentMap = {
   [WebhookEventType.RefundFailed]: RefundFailedContent;
 
   [WebhookEventType.RefundInitiated]: RefundInitiatedContent;
+
+  [WebhookEventType.RetrySegmentAssigned]: RetrySegmentAssignedContent;
 
   [WebhookEventType.RuleCreated]: RuleCreatedContent;
 

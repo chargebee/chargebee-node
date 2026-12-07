@@ -171,6 +171,7 @@ declare module 'chargebee' {
       field_value?: string;
     }
     export interface ChargesCreateInputParam {
+      entity_description?: string;
       amount?: number;
       amount_in_decimal?: string;
       description?: string;
@@ -204,6 +205,8 @@ declare module 'chargebee' {
       unit_price_in_decimal?: string;
       date_from?: number;
       date_to?: number;
+      description?: string;
+      entity_description?: string;
     }
     export interface TaxProvidersFieldsCreateInputParam {
       provider_name?: string;

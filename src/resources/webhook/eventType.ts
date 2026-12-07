@@ -405,6 +405,8 @@ export enum WebhookEventType {
 
   RefundInitiated = 'refund_initiated',
 
+  RetrySegmentAssigned = 'retry_segment_assigned',
+
   RuleCreated = 'rule_created',
 
   RuleDeleted = 'rule_deleted',
