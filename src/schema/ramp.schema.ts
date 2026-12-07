@@ -35,6 +35,7 @@ const CreateForSubscriptionRampItemsToAddItemSchema = z.object({
   charge_once: z.boolean().optional(),
   charge_on_option: z.enum(['immediately', 'on_event']).optional(),
   description: z.string().max(2000).optional(),
+  proration_type: z.enum(['full_term', 'partial_term', 'none']).optional(),
 });
 const CreateForSubscriptionRampItemsToAddSchema = z.object({
   item_price_id: z.array(z.string().max(100).optional()),
@@ -63,6 +64,9 @@ const CreateForSubscriptionRampItemsToAddSchema = z.object({
     .array(z.enum(['immediately', 'on_event']).optional())
     .optional(),
   description: z.array(z.string().max(2000).optional()).optional(),
+  proration_type: z
+    .array(z.enum(['full_term', 'partial_term', 'none']).optional())
+    .optional(),
 });
 const CreateForSubscriptionRampItemsToUpdateItemSchema = z.object({
   item_price_id: z.string().max(100),
@@ -83,6 +87,7 @@ const CreateForSubscriptionRampItemsToUpdateItemSchema = z.object({
   charge_once: z.boolean().optional(),
   charge_on_option: z.enum(['immediately', 'on_event']).optional(),
   description: z.string().max(2000).optional(),
+  proration_type: z.enum(['full_term', 'partial_term', 'none']).optional(),
 });
 const CreateForSubscriptionRampItemsToUpdateSchema = z.object({
   item_price_id: z.array(z.string().max(100).optional()),
@@ -111,6 +116,9 @@ const CreateForSubscriptionRampItemsToUpdateSchema = z.object({
     .array(z.enum(['immediately', 'on_event']).optional())
     .optional(),
   description: z.array(z.string().max(2000).optional()).optional(),
+  proration_type: z
+    .array(z.enum(['full_term', 'partial_term', 'none']).optional())
+    .optional(),
 });
 const CreateForSubscriptionRampItemTiersItemSchema = z.object({
   item_price_id: z.string().max(100).optional(),
@@ -154,6 +162,7 @@ const CreateForSubscriptionRampDiscountsToAddItemSchema = z.object({
   period_unit: z.enum(['day', 'week', 'month', 'year']).optional(),
   included_in_mrr: z.boolean().optional(),
   item_price_id: z.string().max(100).optional(),
+  description: z.string().max(100).optional(),
 });
 const CreateForSubscriptionRampDiscountsToAddSchema = z.object({
   apply_on: z.array(
@@ -171,6 +180,7 @@ const CreateForSubscriptionRampDiscountsToAddSchema = z.object({
     .optional(),
   included_in_mrr: z.array(z.boolean().optional()).optional(),
   item_price_id: z.array(z.string().max(100).optional()).optional(),
+  description: z.array(z.string().max(100).optional()).optional(),
 });
 const CreateForSubscriptionRampBodySchema = z.looseObject({
   effective_from: z.number().int(),
@@ -248,6 +258,7 @@ const UpdateRampItemsToAddItemSchema = z.object({
   charge_once: z.boolean().optional(),
   charge_on_option: z.enum(['immediately', 'on_event']).optional(),
   description: z.string().max(2000).optional(),
+  proration_type: z.enum(['full_term', 'partial_term', 'none']).optional(),
 });
 const UpdateRampItemsToAddSchema = z.object({
   item_price_id: z.array(z.string().max(100).optional()),
@@ -276,6 +287,9 @@ const UpdateRampItemsToAddSchema = z.object({
     .array(z.enum(['immediately', 'on_event']).optional())
     .optional(),
   description: z.array(z.string().max(2000).optional()).optional(),
+  proration_type: z
+    .array(z.enum(['full_term', 'partial_term', 'none']).optional())
+    .optional(),
 });
 const UpdateRampItemsToUpdateItemSchema = z.object({
   item_price_id: z.string().max(100),
@@ -296,6 +310,7 @@ const UpdateRampItemsToUpdateItemSchema = z.object({
   charge_once: z.boolean().optional(),
   charge_on_option: z.enum(['immediately', 'on_event']).optional(),
   description: z.string().max(2000).optional(),
+  proration_type: z.enum(['full_term', 'partial_term', 'none']).optional(),
 });
 const UpdateRampItemsToUpdateSchema = z.object({
   item_price_id: z.array(z.string().max(100).optional()),
@@ -324,6 +339,9 @@ const UpdateRampItemsToUpdateSchema = z.object({
     .array(z.enum(['immediately', 'on_event']).optional())
     .optional(),
   description: z.array(z.string().max(2000).optional()).optional(),
+  proration_type: z
+    .array(z.enum(['full_term', 'partial_term', 'none']).optional())
+    .optional(),
 });
 const UpdateRampItemTiersItemSchema = z.object({
   item_price_id: z.string().max(100).optional(),
@@ -367,6 +385,7 @@ const UpdateRampDiscountsToAddItemSchema = z.object({
   period_unit: z.enum(['day', 'week', 'month', 'year']).optional(),
   included_in_mrr: z.boolean().optional(),
   item_price_id: z.string().max(100).optional(),
+  description: z.string().max(100).optional(),
 });
 const UpdateRampDiscountsToAddSchema = z.object({
   apply_on: z.array(
@@ -384,6 +403,7 @@ const UpdateRampDiscountsToAddSchema = z.object({
     .optional(),
   included_in_mrr: z.array(z.boolean().optional()).optional(),
   item_price_id: z.array(z.string().max(100).optional()).optional(),
+  description: z.array(z.string().max(100).optional()).optional(),
 });
 const UpdateRampBodySchema = z.looseObject({
   effective_from: z.number().int(),
@@ -430,22 +450,22 @@ export type UpdateRampBody = z.infer<typeof UpdateRampBodySchema>;
 //Ramp.list
 
 const ListRampStatusSchema = z.object({
+  is: z.enum(['scheduled', 'succeeded', 'failed', 'draft']).optional(),
   in: z
     .union([
       z.array(z.enum(['scheduled', 'succeeded', 'failed', 'draft']).optional()),
       z.enum(['scheduled', 'succeeded', 'failed', 'draft']),
     ])
     .optional(),
-  is: z.enum(['scheduled', 'succeeded', 'failed', 'draft']).optional(),
 });
 const ListRampSubscriptionIdSchema = z.object({
+  is: z.string().min(1).optional(),
   in: z
     .union([
       z.array(z.string().optional()),
       z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
     ])
     .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListRampEffectiveFromSchema = z.object({
   after: z

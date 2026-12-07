@@ -8,6 +8,8 @@ declare module 'chargebee' {
     advance_invoice_schedule: AdvanceInvoiceSchedule;
     alert: Alert;
     alert_status: AlertStatus;
+    allowed_value: AllowedValue;
+    applicability: Applicability;
     applied_rule: AppliedRule;
     apply_rule: ApplyRule;
     async_response: AsyncResponse;
@@ -39,7 +41,11 @@ declare module 'chargebee' {
     cpq_quote_signature: CpqQuoteSignature;
     credit_note: CreditNote;
     credit_note_estimate: CreditNoteEstimate;
+    credit_rate: CreditRate;
+    credit_rate_override: CreditRateOverride;
     credit_unit: CreditUnit;
+    criteria_schema: CriteriaSchema;
+    criteria_value_schema: CriteriaValueSchema;
     currency: Currency;
     custom_data: CustomData;
     custom_data_schema: CustomDataSchema;
@@ -49,7 +55,6 @@ declare module 'chargebee' {
     discount: Discount;
     dispute: Dispute;
     download: Download;
-    draft_estimate: DraftEstimate;
     draft_request: DraftRequest;
     einvoice: Einvoice;
     email_attachment: EmailAttachment;
@@ -81,6 +86,7 @@ declare module 'chargebee' {
     in_app_subscription: InAppSubscription;
     invoice: Invoice;
     invoice_estimate: InvoiceEstimate;
+    invoice_retry_context: InvoiceRetryContext;
     item: Item;
     item_entitlement: ItemEntitlement;
     item_family: ItemFamily;
@@ -114,6 +120,8 @@ declare module 'chargebee' {
     personalized_offer: PersonalizedOffer;
     plan: Plan;
     portal_session: PortalSession;
+    preference: Preference;
+    preference_definition: PreferenceDefinition;
     preference_variant: PreferenceVariant;
     price_ramp: PriceRamp;
     price_variant: PriceVariant;
@@ -137,6 +145,7 @@ declare module 'chargebee' {
     rule: Rule;
     site_migration_detail: SiteMigrationDetail;
     subscription: Subscription;
+    subscription_credit_rate: SubscriptionCreditRate;
     subscription_entitlement: SubscriptionEntitlement;
     subscription_entitlements_created_detail: SubscriptionEntitlementsCreatedDetail;
     subscription_entitlements_updated_detail: SubscriptionEntitlementsUpdatedDetail;
@@ -152,6 +161,7 @@ declare module 'chargebee' {
     usage_event: UsageEvent;
     usage_file: UsageFile;
     usage_summary: UsageSummary;
+    value_schema: ValueSchema;
     vaulted_payment_method: VaultedPaymentMethod;
     virtual_bank_account: VirtualBankAccount;
     webhook_endpoint: WebhookEndpoint;

@@ -2702,6 +2702,7 @@ declare module 'chargebee' {
       included_in_mrr?: boolean;
       item_price_id?: string;
       quantity?: number;
+      description?: string;
     }
     export interface CouponsImportForItemsInputParam {
       /**

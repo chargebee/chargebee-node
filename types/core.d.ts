@@ -22,6 +22,7 @@ declare module 'chargebee' {
     'chargebee-request-origin-user-encoded'?: string;
     'chargebee-request-origin-device'?: string;
   };
+  type AccessModeEnum = 'read_write' | 'read_only';
   type AccountHolderTypeEnum = 'individual' | 'company';
   type AccountReceivablesHandlingEnum =
     | 'no_action'
@@ -243,6 +244,7 @@ declare module 'chargebee' {
     | 'payment_succeeded'
     | 'payment_failed'
     | 'dunning_updated'
+    | 'retry_segment_assigned'
     | 'payment_refunded'
     | 'refund_failed'
     | 'payment_initiated'
@@ -535,6 +537,7 @@ declare module 'chargebee' {
     | 'plan_activation'
     | 'subscription_activation'
     | 'contract_termination';
+  type OperandEnum = 'request_source';
   type OperationEnum = 'create' | 'update' | 'delete';
   type OperationTypeEnum = 'add' | 'remove';
   type PauseOptionEnum =
@@ -690,6 +693,12 @@ declare module 'chargebee' {
     | 'rakuten_pay';
   type PaymentVoucherTypeEnum = 'boleto';
   type PeriodUnitEnum = 'day' | 'week' | 'month' | 'year';
+  type PreferenceGroupEnum =
+    | 'unbilled_charges'
+    | 'update_subscriptions'
+    | 'backdating_subscriptions_and_invoices'
+    | 'subscription_reactivation'
+    | 'trial_end_actions';
   type PriceTypeEnum = 'tax_exclusive' | 'tax_inclusive';
   type PricingModelEnum =
     | 'flat_fee'
@@ -713,6 +722,11 @@ declare module 'chargebee' {
   type ReportByEnum = 'customer' | 'invoice' | 'product' | 'subscription';
   type ResumeOptionEnum = 'immediately' | 'specific_date';
   type RetryEngineEnum = 'chargebee' | 'flexpay' | 'successplus';
+  type RetryTypeEnum =
+    | 'auto_collect'
+    | 'offline'
+    | 'direct_debit'
+    | 'real_time_payments';
   type RoleEnum = 'primary' | 'backup' | 'none';
   type ScheduleTypeEnum = 'immediate' | 'specific_dates' | 'fixed_intervals';
   type SourceEnum =
@@ -851,6 +865,12 @@ declare module 'chargebee' {
     | 'p24'
     | 'affirm_pay'
     | 'rakuten_pay'
+    | 'boolean'
+    | 'string'
+    | 'numeric'
+    | 'timestamp'
+    | 'date'
+    | 'list'
     | 'free_trial'
     | 'pay_up_front'
     | 'pay_as_you_go'
@@ -877,6 +897,7 @@ declare module 'chargebee' {
   type VoucherTypeEnum = 'boleto';
   type WindowSizeEnum = 'month' | 'week' | 'day' | 'hour' | 'minute';
   type ChargeOnEnum = 'immediately' | 'on_event';
+  type AllowedOperatorEnum = 'is' | 'in'[];
   type EnabledEventsEnum =
     | 'coupon_created'
     | 'coupon_updated'
@@ -952,6 +973,7 @@ declare module 'chargebee' {
     | 'payment_succeeded'
     | 'payment_failed'
     | 'dunning_updated'
+    | 'retry_segment_assigned'
     | 'payment_refunded'
     | 'refund_failed'
     | 'payment_initiated'

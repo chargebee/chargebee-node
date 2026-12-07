@@ -99,6 +99,8 @@ interface Endpoints {
   purchase: EndpointTuple[];
   paymentVoucher: EndpointTuple[];
   organizationDetail: EndpointTuple[];
+  preference: EndpointTuple[];
+  preferenceDefinition: EndpointTuple[];
   currency: EndpointTuple[];
   ramp: EndpointTuple[];
   paymentScheduleScheme: EndpointTuple[];
@@ -113,6 +115,7 @@ interface Endpoints {
   omnichannelOneTimeOrderItem: EndpointTuple[];
   rule: EndpointTuple[];
   retrySegment: EndpointTuple[];
+  invoiceRetryContext: EndpointTuple[];
   meter: EndpointTuple[];
   groupByAttribute: EndpointTuple[];
   groupByRecommendation: EndpointTuple[];
@@ -135,7 +138,6 @@ interface Endpoints {
   draftRequest: EndpointTuple[];
   citation: EndpointTuple[];
   execution: EndpointTuple[];
-  draftEstimate: EndpointTuple[];
   usageSummary: EndpointTuple[];
   usageCharge: EndpointTuple[];
   alert: EndpointTuple[];
@@ -148,6 +150,9 @@ interface Endpoints {
   emailMessage: EndpointTuple[];
   privateNote: EndpointTuple[];
   emailAttachment: EndpointTuple[];
+  creditRate: EndpointTuple[];
+  creditRateOverride: EndpointTuple[];
+  subscriptionCreditRate: EndpointTuple[];
   ledgerAccountBalance: EndpointTuple[];
   ledgerOperation: EndpointTuple[];
   billingMetadata: EndpointTuple[];
@@ -4092,6 +4097,32 @@ export const Endpoints: Endpoints = {
       },
     ],
     [
+      'features',
+      'POST',
+      '/exports',
+      '/features',
+      false,
+      null,
+      false,
+      {},
+      {
+        isIdempotent: true,
+      },
+    ],
+    [
+      'entitlements',
+      'POST',
+      '/exports',
+      '/entitlements',
+      false,
+      null,
+      false,
+      {},
+      {
+        isIdempotent: true,
+      },
+    ],
+    [
       'attachedItems',
       'POST',
       '/exports',
@@ -5019,6 +5050,37 @@ export const Endpoints: Endpoints = {
     ],
     ['list', 'GET', '/organization_details', null, false, null, false, {}, {}],
   ],
+  preference: [
+    ['list', 'GET', '/preferences', null, false, null, false, {}, {}],
+    [
+      'upsert',
+      'POST',
+      '/preferences',
+      null,
+      false,
+      null,
+      false,
+      {
+        criteria: 1,
+      },
+      {
+        isIdempotent: true,
+      },
+    ],
+  ],
+  preferenceDefinition: [
+    [
+      'listDefinitions',
+      'GET',
+      '/preferences',
+      '/definitions',
+      false,
+      null,
+      false,
+      {},
+      {},
+    ],
+  ],
   currency: [
     ['list', 'GET', '/currencies', '/list', false, null, false, {}, {}],
     ['retrieve', 'GET', '/currencies', null, true, null, false, {}, {}],
@@ -5308,6 +5370,20 @@ export const Endpoints: Endpoints = {
   rule: [['retrieve', 'GET', '/rules', null, true, null, false, {}, {}]],
   retrySegment: [
     ['retrieve', 'GET', '/retry_segments', null, true, null, false, {}, {}],
+    ['list', 'GET', '/retry_segments', null, false, null, false, {}, {}],
+  ],
+  invoiceRetryContext: [
+    [
+      'list',
+      'GET',
+      '/invoice_retry_contexts',
+      null,
+      false,
+      null,
+      false,
+      {},
+      {},
+    ],
   ],
   meter: [['list', 'GET', '/meters', null, false, null, false, {}, {}]],
   groupByAttribute: [],
@@ -5771,7 +5847,6 @@ export const Endpoints: Endpoints = {
   draftRequest: [],
   citation: [],
   execution: [],
-  draftEstimate: [],
   usageSummary: [
     [
       'retrieveUsageSummaryForSubscription',
@@ -5942,6 +6017,107 @@ export const Endpoints: Endpoints = {
   emailMessage: [],
   privateNote: [],
   emailAttachment: [],
+  creditRate: [
+    [
+      'createCreditRate',
+      'POST',
+      '/metered_features',
+      '/create_credit_rate',
+      true,
+      null,
+      false,
+      {},
+      {
+        isIdempotent: true,
+      },
+    ],
+    [
+      'updateCreditRate',
+      'POST',
+      '/metered_features',
+      '/update_credit_rate',
+      true,
+      null,
+      false,
+      {},
+      {
+        isIdempotent: true,
+      },
+    ],
+    [
+      'retrieveCreditRate',
+      'GET',
+      '/metered_features',
+      '/credit_rate',
+      true,
+      null,
+      false,
+      {},
+      {},
+    ],
+    [
+      'setCreditRateOverride',
+      'POST',
+      '/metered_features',
+      '/set_credit_rate_override',
+      true,
+      null,
+      false,
+      {},
+      {
+        isIdempotent: true,
+      },
+    ],
+    [
+      'retrieveCreditRateOverride',
+      'GET',
+      '/metered_features',
+      '/credit_rate_override',
+      true,
+      null,
+      false,
+      {},
+      {},
+    ],
+    [
+      'removeCreditRateOverride',
+      'POST',
+      '/metered_features',
+      '/remove_credit_rate_override',
+      true,
+      null,
+      false,
+      {},
+      {
+        isIdempotent: true,
+      },
+    ],
+    [
+      'listCreditRateVersionsForMeteredFeature',
+      'GET',
+      '/metered_features',
+      '/credit_rate_versions',
+      true,
+      null,
+      false,
+      {},
+      {},
+    ],
+  ],
+  creditRateOverride: [],
+  subscriptionCreditRate: [
+    [
+      'listSubscriptionCreditRatesForSubscription',
+      'GET',
+      '/subscriptions',
+      '/credit_rates',
+      true,
+      null,
+      false,
+      {},
+      {},
+    ],
+  ],
   ledgerAccountBalance: [
     [
       'listLedgerAccountBalances',

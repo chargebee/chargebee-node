@@ -7,6 +7,13 @@ import { z } from 'zod';
 //GatewayWebhookLog.list
 
 const ListGatewayWebhookLogWebhookIdSchema = z.object({
+  is: z.string().min(1).optional(),
+  not_in: z
+    .union([
+      z.array(z.string().optional()),
+      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
+    ])
+    .optional(),
   in: z
     .union([
       z.array(z.string().optional()),
@@ -14,15 +21,15 @@ const ListGatewayWebhookLogWebhookIdSchema = z.object({
     ])
     .optional(),
   is_not: z.string().min(1).optional(),
-  not_in: z
-    .union([
-      z.array(z.string().optional()),
-      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
-    ])
-    .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListGatewayWebhookLogGatewaySchema = z.object({
+  is: z.string().min(1).optional(),
+  not_in: z
+    .union([
+      z.array(z.string().optional()),
+      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
+    ])
+    .optional(),
   in: z
     .union([
       z.array(z.string().optional()),
@@ -30,15 +37,15 @@ const ListGatewayWebhookLogGatewaySchema = z.object({
     ])
     .optional(),
   is_not: z.string().min(1).optional(),
-  not_in: z
-    .union([
-      z.array(z.string().optional()),
-      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
-    ])
-    .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListGatewayWebhookLogStatusCodeSchema = z.object({
+  is: z.string().min(1).optional(),
+  not_in: z
+    .union([
+      z.array(z.string().optional()),
+      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
+    ])
+    .optional(),
   in: z
     .union([
       z.array(z.string().optional()),
@@ -46,15 +53,15 @@ const ListGatewayWebhookLogStatusCodeSchema = z.object({
     ])
     .optional(),
   is_not: z.string().min(1).optional(),
-  not_in: z
-    .union([
-      z.array(z.string().optional()),
-      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
-    ])
-    .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListGatewayWebhookLogMethodSchema = z.object({
+  is: z.string().min(1).optional(),
+  not_in: z
+    .union([
+      z.array(z.string().optional()),
+      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
+    ])
+    .optional(),
   in: z
     .union([
       z.array(z.string().optional()),
@@ -62,15 +69,15 @@ const ListGatewayWebhookLogMethodSchema = z.object({
     ])
     .optional(),
   is_not: z.string().min(1).optional(),
-  not_in: z
-    .union([
-      z.array(z.string().optional()),
-      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
-    ])
-    .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListGatewayWebhookLogUrlSchema = z.object({
+  is: z.string().min(1).optional(),
+  not_in: z
+    .union([
+      z.array(z.string().optional()),
+      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
+    ])
+    .optional(),
   in: z
     .union([
       z.array(z.string().optional()),
@@ -78,15 +85,15 @@ const ListGatewayWebhookLogUrlSchema = z.object({
     ])
     .optional(),
   is_not: z.string().min(1).optional(),
-  not_in: z
-    .union([
-      z.array(z.string().optional()),
-      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
-    ])
-    .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListGatewayWebhookLogIdAtGatewaySchema = z.object({
+  is: z.string().min(1).optional(),
+  not_in: z
+    .union([
+      z.array(z.string().optional()),
+      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
+    ])
+    .optional(),
   in: z
     .union([
       z.array(z.string().optional()),
@@ -94,15 +101,15 @@ const ListGatewayWebhookLogIdAtGatewaySchema = z.object({
     ])
     .optional(),
   is_not: z.string().min(1).optional(),
-  not_in: z
-    .union([
-      z.array(z.string().optional()),
-      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
-    ])
-    .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListGatewayWebhookLogCustomerHandleSchema = z.object({
+  is: z.string().min(1).optional(),
+  not_in: z
+    .union([
+      z.array(z.string().optional()),
+      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
+    ])
+    .optional(),
   in: z
     .union([
       z.array(z.string().optional()),
@@ -110,15 +117,15 @@ const ListGatewayWebhookLogCustomerHandleSchema = z.object({
     ])
     .optional(),
   is_not: z.string().min(1).optional(),
-  not_in: z
-    .union([
-      z.array(z.string().optional()),
-      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
-    ])
-    .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListGatewayWebhookLogInvoiceHandleSchema = z.object({
+  is: z.string().min(1).optional(),
+  not_in: z
+    .union([
+      z.array(z.string().optional()),
+      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
+    ])
+    .optional(),
   in: z
     .union([
       z.array(z.string().optional()),
@@ -126,15 +133,15 @@ const ListGatewayWebhookLogInvoiceHandleSchema = z.object({
     ])
     .optional(),
   is_not: z.string().min(1).optional(),
-  not_in: z
-    .union([
-      z.array(z.string().optional()),
-      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
-    ])
-    .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListGatewayWebhookLogTransactionHandleSchema = z.object({
+  is: z.string().min(1).optional(),
+  not_in: z
+    .union([
+      z.array(z.string().optional()),
+      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
+    ])
+    .optional(),
   in: z
     .union([
       z.array(z.string().optional()),
@@ -142,15 +149,15 @@ const ListGatewayWebhookLogTransactionHandleSchema = z.object({
     ])
     .optional(),
   is_not: z.string().min(1).optional(),
-  not_in: z
-    .union([
-      z.array(z.string().optional()),
-      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
-    ])
-    .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListGatewayWebhookLogPaymentMethodHandleSchema = z.object({
+  is: z.string().min(1).optional(),
+  not_in: z
+    .union([
+      z.array(z.string().optional()),
+      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
+    ])
+    .optional(),
   in: z
     .union([
       z.array(z.string().optional()),
@@ -158,15 +165,15 @@ const ListGatewayWebhookLogPaymentMethodHandleSchema = z.object({
     ])
     .optional(),
   is_not: z.string().min(1).optional(),
-  not_in: z
-    .union([
-      z.array(z.string().optional()),
-      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
-    ])
-    .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListGatewayWebhookLogGatewayCredentialHandleSchema = z.object({
+  is: z.string().min(1).optional(),
+  not_in: z
+    .union([
+      z.array(z.string().optional()),
+      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
+    ])
+    .optional(),
   in: z
     .union([
       z.array(z.string().optional()),
@@ -174,15 +181,15 @@ const ListGatewayWebhookLogGatewayCredentialHandleSchema = z.object({
     ])
     .optional(),
   is_not: z.string().min(1).optional(),
-  not_in: z
-    .union([
-      z.array(z.string().optional()),
-      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
-    ])
-    .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListGatewayWebhookLogPaymentAttemptHandleSchema = z.object({
+  is: z.string().min(1).optional(),
+  not_in: z
+    .union([
+      z.array(z.string().optional()),
+      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
+    ])
+    .optional(),
   in: z
     .union([
       z.array(z.string().optional()),
@@ -190,15 +197,15 @@ const ListGatewayWebhookLogPaymentAttemptHandleSchema = z.object({
     ])
     .optional(),
   is_not: z.string().min(1).optional(),
-  not_in: z
-    .union([
-      z.array(z.string().optional()),
-      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
-    ])
-    .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListGatewayWebhookLogPaymentIntentHandleSchema = z.object({
+  is: z.string().min(1).optional(),
+  not_in: z
+    .union([
+      z.array(z.string().optional()),
+      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
+    ])
+    .optional(),
   in: z
     .union([
       z.array(z.string().optional()),
@@ -206,13 +213,6 @@ const ListGatewayWebhookLogPaymentIntentHandleSchema = z.object({
     ])
     .optional(),
   is_not: z.string().min(1).optional(),
-  not_in: z
-    .union([
-      z.array(z.string().optional()),
-      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
-    ])
-    .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListGatewayWebhookLogReceivedAtSchema = z.object({
   after: z

@@ -269,6 +269,7 @@ declare module 'chargebee' {
     }
     export interface NetworkTransactionDetail {
       network_transaction_id?: string;
+      mastercard_transaction_link_id?: string;
       original_network_transaction_id?: string;
     }
     // REQUEST PARAMS

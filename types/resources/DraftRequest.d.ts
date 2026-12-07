@@ -6,17 +6,17 @@ declare module 'chargebee' {
     id: string;
     path_param?: string;
     request_uri?: string;
-    operation_id: string;
+    reference_id: string;
+    type: 'chargebee_api' | 'tool';
     status: 'open' | 'executed';
     executed_at?: number;
     created_at: number;
-    resource_version?: number;
     updated_at: number;
     current_revision?: DraftRequest.DraftRevision;
     validations?: DraftRequest.Validation[];
+    executions?: DraftRequest.Execution[];
     has_comments?: boolean;
     has_citations?: boolean;
-    executions?: DraftRequest.Execution[];
   }
 
   export namespace DraftRequest {
@@ -37,7 +37,6 @@ declare module 'chargebee' {
       created_at: number;
       result?: object;
       error_detail?: object;
-      revision_version?: number;
     }
     // REQUEST PARAMS
     //---------------

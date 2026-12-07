@@ -3,6 +3,8 @@
 ///<reference path='./resources/AdvanceInvoiceSchedule.d.ts' />
 ///<reference path='./resources/Alert.d.ts' />
 ///<reference path='./resources/AlertStatus.d.ts' />
+///<reference path='./resources/AllowedValue.d.ts' />
+///<reference path='./resources/Applicability.d.ts' />
 ///<reference path='./resources/AppliedRule.d.ts' />
 ///<reference path='./resources/ApplyRule.d.ts' />
 ///<reference path='./resources/AsyncResponse.d.ts' />
@@ -34,7 +36,11 @@
 ///<reference path='./resources/CpqQuoteSignature.d.ts' />
 ///<reference path='./resources/CreditNote.d.ts' />
 ///<reference path='./resources/CreditNoteEstimate.d.ts' />
+///<reference path='./resources/CreditRate.d.ts' />
+///<reference path='./resources/CreditRateOverride.d.ts' />
 ///<reference path='./resources/CreditUnit.d.ts' />
+///<reference path='./resources/CriteriaSchema.d.ts' />
+///<reference path='./resources/CriteriaValueSchema.d.ts' />
 ///<reference path='./resources/Currency.d.ts' />
 ///<reference path='./resources/CustomData.d.ts' />
 ///<reference path='./resources/CustomDataSchema.d.ts' />
@@ -44,7 +50,6 @@
 ///<reference path='./resources/Discount.d.ts' />
 ///<reference path='./resources/Dispute.d.ts' />
 ///<reference path='./resources/Download.d.ts' />
-///<reference path='./resources/DraftEstimate.d.ts' />
 ///<reference path='./resources/DraftRequest.d.ts' />
 ///<reference path='./resources/Einvoice.d.ts' />
 ///<reference path='./resources/EmailAttachment.d.ts' />
@@ -76,6 +81,7 @@
 ///<reference path='./resources/InAppSubscription.d.ts' />
 ///<reference path='./resources/Invoice.d.ts' />
 ///<reference path='./resources/InvoiceEstimate.d.ts' />
+///<reference path='./resources/InvoiceRetryContext.d.ts' />
 ///<reference path='./resources/Item.d.ts' />
 ///<reference path='./resources/ItemEntitlement.d.ts' />
 ///<reference path='./resources/ItemFamily.d.ts' />
@@ -109,6 +115,8 @@
 ///<reference path='./resources/PersonalizedOffer.d.ts' />
 ///<reference path='./resources/Plan.d.ts' />
 ///<reference path='./resources/PortalSession.d.ts' />
+///<reference path='./resources/Preference.d.ts' />
+///<reference path='./resources/PreferenceDefinition.d.ts' />
 ///<reference path='./resources/PreferenceVariant.d.ts' />
 ///<reference path='./resources/PriceRamp.d.ts' />
 ///<reference path='./resources/PriceVariant.d.ts' />
@@ -132,6 +140,7 @@
 ///<reference path='./resources/Rule.d.ts' />
 ///<reference path='./resources/SiteMigrationDetail.d.ts' />
 ///<reference path='./resources/Subscription.d.ts' />
+///<reference path='./resources/SubscriptionCreditRate.d.ts' />
 ///<reference path='./resources/SubscriptionEntitlement.d.ts' />
 ///<reference path='./resources/SubscriptionEntitlementsCreatedDetail.d.ts' />
 ///<reference path='./resources/SubscriptionEntitlementsUpdatedDetail.d.ts' />
@@ -147,6 +156,7 @@
 ///<reference path='./resources/UsageEvent.d.ts' />
 ///<reference path='./resources/UsageFile.d.ts' />
 ///<reference path='./resources/UsageSummary.d.ts' />
+///<reference path='./resources/ValueSchema.d.ts' />
 ///<reference path='./resources/VaultedPaymentMethod.d.ts' />
 ///<reference path='./resources/VirtualBankAccount.d.ts' />
 ///<reference path='./resources/WebhookEndpoint.d.ts' />
@@ -292,7 +302,10 @@ declare module 'chargebee' {
     /** Prebuilt span attributes — pass these to your tracer. */
     endAttributes: Record<string, string | number>;
     /** Span attributes from the `X-Chargebee-Telemetry` response header (Beta): raw value under `http.response.header.x-chargebee-telemetry`, parsed values under `chargebee.telemetry.*`. Present only when the header was returned. */
-    responseTelemetryAttributes?: Record<string, string | number | boolean | string[]>;
+    responseTelemetryAttributes?: Record<
+      string,
+      string | number | boolean | string[]
+    >;
   };
 
   /**
@@ -338,6 +351,7 @@ declare module 'chargebee' {
     couponCode: CouponCode.CouponCodeResource;
     couponSet: CouponSet.CouponSetResource;
     creditNote: CreditNote.CreditNoteResource;
+    creditRate: CreditRate.CreditRateResource;
     creditUnit: CreditUnit.CreditUnitResource;
     currency: Currency.CurrencyResource;
     customer: Customer.CustomerResource;
@@ -359,6 +373,7 @@ declare module 'chargebee' {
     hostedPage: HostedPage.HostedPageResource;
     inAppSubscription: InAppSubscription.InAppSubscriptionResource;
     invoice: Invoice.InvoiceResource;
+    invoiceRetryContext: InvoiceRetryContext.InvoiceRetryContextResource;
     item: Item.ItemResource;
     itemEntitlement: ItemEntitlement.ItemEntitlementResource;
     itemFamily: ItemFamily.ItemFamilyResource;
@@ -383,6 +398,8 @@ declare module 'chargebee' {
     personalizedOffer: PersonalizedOffer.PersonalizedOfferResource;
     plan: Plan.PlanResource;
     portalSession: PortalSession.PortalSessionResource;
+    preference: Preference.PreferenceResource;
+    preferenceDefinition: PreferenceDefinition.PreferenceDefinitionResource;
     priceRamp: PriceRamp.PriceRampResource;
     priceVariant: PriceVariant.PriceVariantResource;
     pricingPageSession: PricingPageSession.PricingPageSessionResource;
@@ -398,6 +415,7 @@ declare module 'chargebee' {
     rule: Rule.RuleResource;
     siteMigrationDetail: SiteMigrationDetail.SiteMigrationDetailResource;
     subscription: Subscription.SubscriptionResource;
+    subscriptionCreditRate: SubscriptionCreditRate.SubscriptionCreditRateResource;
     subscriptionEntitlement: SubscriptionEntitlement.SubscriptionEntitlementResource;
     timeMachine: TimeMachine.TimeMachineResource;
     transaction: Transaction.TransactionResource;

@@ -109,6 +109,8 @@ const CreateUnbilledChargeItemPricesItemSchema = z.object({
   unit_price_in_decimal: z.string().max(39).optional(),
   date_from: z.number().int().optional(),
   date_to: z.number().int().optional(),
+  description: z.string().max(250).optional(),
+  entity_description: z.string().max(2000).optional(),
 });
 const CreateUnbilledChargeItemPricesSchema = z.object({
   item_price_id: z.array(z.string().max(100).optional()).optional(),
@@ -118,6 +120,8 @@ const CreateUnbilledChargeItemPricesSchema = z.object({
   unit_price_in_decimal: z.array(z.string().max(39).optional()).optional(),
   date_from: z.array(z.number().int().optional()).optional(),
   date_to: z.array(z.number().int().optional()).optional(),
+  description: z.array(z.string().max(250).optional()).optional(),
+  entity_description: z.array(z.string().max(2000).optional()).optional(),
 });
 const CreateUnbilledChargeItemTiersItemSchema = z.object({
   item_price_id: z.string().max(100).optional(),
@@ -144,6 +148,7 @@ const CreateUnbilledChargeItemTiersSchema = z.object({
   package_size: z.array(z.number().int().min(1).optional()).optional(),
 });
 const CreateUnbilledChargeChargesItemSchema = z.object({
+  entity_description: z.string().max(2000).optional(),
   amount: z.number().int().min(1).optional(),
   amount_in_decimal: z.string().max(39).optional(),
   description: z.string().max(250).optional(),
@@ -161,6 +166,7 @@ const CreateUnbilledChargeChargesItemSchema = z.object({
   date_to: z.number().int().optional(),
 });
 const CreateUnbilledChargeChargesSchema = z.object({
+  entity_description: z.array(z.string().max(2000).optional()).optional(),
   amount: z.array(z.number().int().min(1).optional()).optional(),
   amount_in_decimal: z.array(z.string().max(39).optional()).optional(),
   description: z.array(z.string().max(250).optional()).optional(),

@@ -65,7 +65,6 @@ declare module 'chargebee' {
     tax_origin?: Invoice.TaxOrigin;
     linked_payments?: Invoice.LinkedPayment[];
     reference_transactions?: Invoice.ReferenceTransaction[];
-    retry_segment_id?: string;
     dunning_attempts?: Invoice.DunningAttempt[];
     applied_credits?: Invoice.AppliedCredit[];
     adjustment_credit_notes?: Invoice.AdjustmentCreditNote[];

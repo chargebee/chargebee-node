@@ -21,8 +21,8 @@ export {
 export {
   CHARGEBEE_TELEMETRY_PREFER_HEADER,
   CHARGEBEE_TELEMETRY_PREFER_VALUE,
-  TelemetryAttributeKeys,
   SDK_TELEMETRY_HEADER_NAME,
+  TelemetryAttributeKeys,
 } from './telemetry/index.js';
 
 // Export validation error class

@@ -1,5 +1,5 @@
 // Generated Zod schemas: Export
-// Actions: revenueRecognition, deferredRevenue, plans, addons, coupons, customers, subscriptions, invoices, creditNotes, transactions, orders, itemFamilies, items, itemPrices, attachedItems, differentialPrices, priceVariants, ramps
+// Actions: revenueRecognition, deferredRevenue, plans, addons, coupons, customers, subscriptions, invoices, creditNotes, transactions, orders, itemFamilies, items, itemPrices, features, entitlements, attachedItems, differentialPrices, priceVariants, ramps
 // Do not edit manually – regenerate via sdk-generator
 
 import { z } from 'zod';
@@ -2209,13 +2209,13 @@ const CouponsExportCurrencyCodeSchema = z.object({
     .optional(),
 });
 const CouponsExportApplicableItemPriceIdsSchema = z.object({
+  is: z.string().min(1).optional(),
   in: z
     .union([
       z.array(z.string().optional()),
       z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
     ])
     .optional(),
-  is: z.string().min(1).optional(),
 });
 const CouponsExportIdSchema = z.object({
   is: z.string().min(1).optional(),
@@ -6295,6 +6295,138 @@ const ItemPricesExportBodySchema = z.looseObject({
 export { ItemPricesExportBodySchema };
 export type ItemPricesExportBody = z.infer<typeof ItemPricesExportBodySchema>;
 
+//Export.features
+
+const FeaturesExportNameSchema = z.object({
+  is: z.string().min(1).optional(),
+  is_not: z.string().min(1).optional(),
+  starts_with: z.string().min(1).optional(),
+  in: z
+    .union([
+      z.array(z.string().optional()),
+      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
+    ])
+    .optional(),
+  not_in: z
+    .union([
+      z.array(z.string().optional()),
+      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
+    ])
+    .optional(),
+});
+const FeaturesExportIdSchema = z.object({
+  is: z.string().min(1).optional(),
+  is_not: z.string().min(1).optional(),
+  starts_with: z.string().min(1).optional(),
+  in: z
+    .union([
+      z.array(z.string().optional()),
+      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
+    ])
+    .optional(),
+  not_in: z
+    .union([
+      z.array(z.string().optional()),
+      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
+    ])
+    .optional(),
+});
+const FeaturesExportStatusSchema = z.object({
+  is: z.enum(['active', 'archived', 'draft']).optional(),
+  is_not: z.enum(['active', 'archived', 'draft']).optional(),
+  in: z
+    .union([
+      z.array(z.enum(['active', 'archived', 'draft']).optional()),
+      z.enum(['active', 'archived', 'draft']),
+    ])
+    .optional(),
+  not_in: z
+    .union([
+      z.array(z.enum(['active', 'archived', 'draft']).optional()),
+      z.enum(['active', 'archived', 'draft']),
+    ])
+    .optional(),
+});
+const FeaturesExportTypeSchema = z.object({
+  is: z.enum(['switch', 'custom', 'quantity', 'range']).optional(),
+  is_not: z.enum(['switch', 'custom', 'quantity', 'range']).optional(),
+  in: z
+    .union([
+      z.array(z.enum(['switch', 'custom', 'quantity', 'range']).optional()),
+      z.enum(['switch', 'custom', 'quantity', 'range']),
+    ])
+    .optional(),
+  not_in: z
+    .union([
+      z.array(z.enum(['switch', 'custom', 'quantity', 'range']).optional()),
+      z.enum(['switch', 'custom', 'quantity', 'range']),
+    ])
+    .optional(),
+});
+const FeaturesExportMeteredSchema = z.object({
+  is: z.union([z.boolean(), z.enum(['true', 'false'])]).optional(),
+});
+const FeaturesExportFeatureSchema = z.object({
+  name: FeaturesExportNameSchema.optional(),
+  id: FeaturesExportIdSchema.optional(),
+  status: FeaturesExportStatusSchema.optional(),
+  type: FeaturesExportTypeSchema.optional(),
+  metered: FeaturesExportMeteredSchema.optional(),
+});
+const FeaturesExportBodySchema = z.looseObject({
+  feature: FeaturesExportFeatureSchema.optional(),
+});
+export { FeaturesExportBodySchema };
+export type FeaturesExportBody = z.infer<typeof FeaturesExportBodySchema>;
+
+//Export.entitlements
+
+const EntitlementsExportFeatureIdSchema = z.object({
+  is: z.string().min(1).optional(),
+  in: z
+    .union([
+      z.array(z.string().optional()),
+      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
+    ])
+    .optional(),
+});
+const EntitlementsExportEntityTypeSchema = z.object({
+  is: z
+    .enum(['plan', 'addon', 'charge', 'plan_price', 'addon_price'])
+    .optional(),
+  in: z
+    .union([
+      z.array(
+        z
+          .enum(['plan', 'addon', 'charge', 'plan_price', 'addon_price'])
+          .optional(),
+      ),
+      z.enum(['plan', 'addon', 'charge', 'plan_price', 'addon_price']),
+    ])
+    .optional(),
+});
+const EntitlementsExportEntityIdSchema = z.object({
+  is: z.string().min(1).optional(),
+  in: z
+    .union([
+      z.array(z.string().optional()),
+      z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
+    ])
+    .optional(),
+});
+const EntitlementsExportEntitlementSchema = z.object({
+  feature_id: EntitlementsExportFeatureIdSchema.optional(),
+  entity_type: EntitlementsExportEntityTypeSchema.optional(),
+  entity_id: EntitlementsExportEntityIdSchema.optional(),
+});
+const EntitlementsExportBodySchema = z.looseObject({
+  entitlement: EntitlementsExportEntitlementSchema.optional(),
+});
+export { EntitlementsExportBodySchema };
+export type EntitlementsExportBody = z.infer<
+  typeof EntitlementsExportBodySchema
+>;
+
 //Export.attachedItems
 
 const AttachedItemsExportItemTypeSchema = z.object({
@@ -6683,22 +6815,22 @@ export type PriceVariantsExportBody = z.infer<
 //Export.ramps
 
 const RampsExportStatusSchema = z.object({
+  is: z.enum(['scheduled', 'succeeded', 'failed', 'draft']).optional(),
   in: z
     .union([
       z.array(z.enum(['scheduled', 'succeeded', 'failed', 'draft']).optional()),
       z.enum(['scheduled', 'succeeded', 'failed', 'draft']),
     ])
     .optional(),
-  is: z.enum(['scheduled', 'succeeded', 'failed', 'draft']).optional(),
 });
 const RampsExportSubscriptionIdSchema = z.object({
+  is: z.string().min(1).optional(),
   in: z
     .union([
       z.array(z.string().optional()),
       z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
     ])
     .optional(),
-  is: z.string().min(1).optional(),
 });
 const RampsExportEffectiveFromSchema = z.object({
   after: z

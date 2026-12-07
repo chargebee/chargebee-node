@@ -36,9 +36,9 @@ declare module 'chargebee' {
     export interface CreateForNewSubscriptionInputParam {
       redirect_url?: string;
       business_entity_id?: string;
-      brand_id?: string;
       auto_select_local_currency?: boolean;
       custom?: any;
+      locale?: string;
       pricing_page?: PricingPageCreateForNewSubscriptionInputParam;
       subscription?: SubscriptionCreateForNewSubscriptionInputParam;
       customer?: CustomerCreateForNewSubscriptionInputParam;
@@ -50,6 +50,7 @@ declare module 'chargebee' {
     export interface CreateForExistingSubscriptionInputParam {
       redirect_url?: string;
       custom?: any;
+      locale?: string;
       pricing_page?: PricingPageCreateForExistingSubscriptionInputParam;
       subscription?: SubscriptionCreateForExistingSubscriptionInputParam;
       contract_term?: ContractTermCreateForExistingSubscriptionInputParam;

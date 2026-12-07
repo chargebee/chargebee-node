@@ -7,22 +7,22 @@ import { z } from 'zod';
 //Einvoice.listEinvoices
 
 const ListEinvoicesEinvoiceIdSchema = z.object({
+  is: z.string().min(1).optional(),
   in: z
     .union([
       z.array(z.string().optional()),
       z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
     ])
     .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListEinvoicesEinvoiceReferenceIdSchema = z.object({
+  is: z.string().min(1).optional(),
   in: z
     .union([
       z.array(z.string().optional()),
       z.string().regex(RegExp('^\\[(.*)(,.*)*\\]$')),
     ])
     .optional(),
-  is: z.string().min(1).optional(),
 });
 const ListEinvoicesEinvoiceUpdatedAtSchema = z.object({
   after: z

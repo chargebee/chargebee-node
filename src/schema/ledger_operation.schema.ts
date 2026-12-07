@@ -30,6 +30,20 @@ const ListLedgerOperationsLedgerOperationCreatedAtSchema = z.object({
     .optional(),
 });
 const ListLedgerOperationsLedgerOperationTypeSchema = z.object({
+  is: z
+    .enum([
+      'allocation',
+      'capture',
+      'authorize',
+      'release_authorization',
+      'capture_authorization',
+      'expiry',
+      'void',
+      'rollover',
+      'adjustment',
+      'overdraft_settlement',
+    ])
+    .optional(),
   in: z
     .union([
       z.array(
@@ -60,20 +74,6 @@ const ListLedgerOperationsLedgerOperationTypeSchema = z.object({
         'adjustment',
         'overdraft_settlement',
       ]),
-    ])
-    .optional(),
-  is: z
-    .enum([
-      'allocation',
-      'capture',
-      'authorize',
-      'release_authorization',
-      'capture_authorization',
-      'expiry',
-      'void',
-      'rollover',
-      'adjustment',
-      'overdraft_settlement',
     ])
     .optional(),
 });

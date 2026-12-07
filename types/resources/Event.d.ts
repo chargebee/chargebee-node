@@ -165,6 +165,7 @@ declare module 'chargebee' {
       PriceRampDeletedContent &
       BusinessRulesetActivatedContent &
       OmnichannelSubscriptionItemUpgradedContent &
+      RetrySegmentAssignedContent &
       SubscriptionBusinessEntityChangedContent &
       OmnichannelOneTimeOrderCreatedContent &
       CollectionsPaymentPromiseCreatedContent &

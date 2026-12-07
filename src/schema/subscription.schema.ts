@@ -4276,6 +4276,7 @@ const ImportForItemsSubscriptionDiscountsItemSchema = z.object({
   included_in_mrr: z.boolean().optional(),
   item_price_id: z.string().max(100).optional(),
   quantity: z.number().int().min(1).optional(),
+  description: z.string().max(100).optional(),
 });
 const ImportForItemsSubscriptionDiscountsSchema = z.object({
   apply_on: z
@@ -4293,6 +4294,7 @@ const ImportForItemsSubscriptionDiscountsSchema = z.object({
   included_in_mrr: z.array(z.boolean().optional()).optional(),
   item_price_id: z.array(z.string().max(100).optional()).optional(),
   quantity: z.array(z.number().int().min(1).optional()).optional(),
+  description: z.array(z.string().max(100).optional()).optional(),
 });
 const ImportForItemsSubscriptionChargedItemsItemSchema = z.object({
   item_price_id: z.string().max(100).optional(),

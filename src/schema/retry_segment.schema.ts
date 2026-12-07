@@ -1,15 +1,14 @@
 // Generated Zod schemas: RetrySegment
-// Actions: retrieve
+// Actions: list
 // Do not edit manually – regenerate via sdk-generator
 
 import { z } from 'zod';
 
-//RetrySegment.retrieve
+//RetrySegment.list
 
-const RetrieveRetrySegmentBodySchema = z.looseObject({
-  invoice_id: z.string().max(50).optional(),
+const ListRetrySegmentBodySchema = z.looseObject({
+  limit: z.number().int().min(1).max(100).optional(),
+  offset: z.string().max(1000).optional(),
 });
-export { RetrieveRetrySegmentBodySchema };
-export type RetrieveRetrySegmentBody = z.infer<
-  typeof RetrieveRetrySegmentBodySchema
->;
+export { ListRetrySegmentBodySchema };
+export type ListRetrySegmentBody = z.infer<typeof ListRetrySegmentBodySchema>;

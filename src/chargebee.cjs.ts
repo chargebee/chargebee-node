@@ -13,8 +13,8 @@ import { ChargebeeZodValidationError } from './chargebeeZodValidationError.js';
 import {
   CHARGEBEE_TELEMETRY_PREFER_HEADER,
   CHARGEBEE_TELEMETRY_PREFER_VALUE,
-  TelemetryAttributeKeys,
   SDK_TELEMETRY_HEADER_NAME,
+  TelemetryAttributeKeys,
 } from './telemetry/index.js';
 
 const httpClient = new FetchHttpClient();

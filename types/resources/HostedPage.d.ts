@@ -306,6 +306,7 @@ declare module 'chargebee' {
       redirect_url?: string;
       cancel_url?: string;
       pass_thru_content?: string;
+      allow_offline_payment_methods?: boolean;
       customer?: CustomerCheckoutOneTimeForItemsInputParam;
       invoice?: InvoiceCheckoutOneTimeForItemsInputParam;
       card?: CardCheckoutOneTimeForItemsInputParam;
@@ -877,7 +878,7 @@ declare module 'chargebee' {
     }
     export interface AllowedBillingFrequenciesCheckoutNewForItemsInputParam {
       period?: number;
-      period_unit?: PeriodUnitEnum;
+      period_unit?: 'day' | 'week' | 'month' | 'year';
     }
     export interface DiscountsCheckoutNewForItemsInputParam {
       apply_on?: ApplyOnEnum;
@@ -1017,7 +1018,7 @@ declare module 'chargebee' {
     }
     export interface AllowedBillingFrequenciesCheckoutExistingForItemsInputParam {
       period?: number;
-      period_unit?: PeriodUnitEnum;
+      period_unit?: 'day' | 'week' | 'month' | 'year';
     }
     export interface DiscountsCheckoutExistingForItemsInputParam {
       apply_on?: ApplyOnEnum;
@@ -1149,7 +1150,7 @@ declare module 'chargebee' {
     }
     export interface AllowedBillingFrequenciesCheckoutGiftForItemsInputParam {
       period?: number;
-      period_unit?: PeriodUnitEnum;
+      period_unit?: 'day' | 'week' | 'month' | 'year';
     }
     export interface ItemTiersCheckoutGiftForItemsInputParam {
       item_price_id?: string;

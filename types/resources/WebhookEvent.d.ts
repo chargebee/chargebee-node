@@ -147,6 +147,7 @@ declare module 'chargebee' {
     PriceRampDeleted = 'price_ramp_deleted',
     BusinessRulesetActivated = 'business_ruleset_activated',
     OmnichannelSubscriptionItemUpgraded = 'omnichannel_subscription_item_upgraded',
+    RetrySegmentAssigned = 'retry_segment_assigned',
     SubscriptionBusinessEntityChanged = 'subscription_business_entity_changed',
     OmnichannelOneTimeOrderCreated = 'omnichannel_one_time_order_created',
     CollectionsPaymentPromiseCreated = 'collections_payment_promise_created',
@@ -421,6 +422,7 @@ declare module 'chargebee' {
     [WebhookEventType.PriceRampDeleted]: PriceRampDeletedContent;
     [WebhookEventType.BusinessRulesetActivated]: BusinessRulesetActivatedContent;
     [WebhookEventType.OmnichannelSubscriptionItemUpgraded]: OmnichannelSubscriptionItemUpgradedContent;
+    [WebhookEventType.RetrySegmentAssigned]: RetrySegmentAssignedContent;
     [WebhookEventType.SubscriptionBusinessEntityChanged]: SubscriptionBusinessEntityChangedContent;
     [WebhookEventType.OmnichannelOneTimeOrderCreated]: OmnichannelOneTimeOrderCreatedContent;
     [WebhookEventType.CollectionsPaymentPromiseCreated]: CollectionsPaymentPromiseCreatedContent;
@@ -1353,6 +1355,11 @@ declare module 'chargebee' {
     omnichannel_subscription_item_scheduled_change: OmnichannelSubscriptionItemScheduledChange;
 
     customer: Customer;
+  };
+  export type RetrySegmentAssignedContent = {
+    invoice: Invoice;
+
+    invoice_retry_context: InvoiceRetryContext;
   };
   export type SubscriptionBusinessEntityChangedContent = {
     business_entity_transfer: BusinessEntityTransfer;

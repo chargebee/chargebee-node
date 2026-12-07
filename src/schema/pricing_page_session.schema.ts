@@ -103,9 +103,9 @@ const CreateForNewSubscriptionPricingPageSessionDiscountsSchema = z.object({
 const CreateForNewSubscriptionPricingPageSessionBodySchema = z.looseObject({
   redirect_url: z.string().max(250).optional(),
   business_entity_id: z.string().max(50).optional(),
-  brand_id: z.string().max(50).optional(),
   auto_select_local_currency: z.boolean().default(false).optional(),
   custom: CreateForNewSubscriptionPricingPageSessionCustomSchema.optional(),
+  locale: z.string().max(50).optional(),
   pricing_page:
     CreateForNewSubscriptionPricingPageSessionPricingPageSchema.optional(),
   subscription:
@@ -188,6 +188,7 @@ const CreateForExistingSubscriptionPricingPageSessionBodySchema = z.looseObject(
     redirect_url: z.string().max(250).optional(),
     custom:
       CreateForExistingSubscriptionPricingPageSessionCustomSchema.optional(),
+    locale: z.string().max(50).optional(),
     pricing_page:
       CreateForExistingSubscriptionPricingPageSessionPricingPageSchema.optional(),
     subscription:
