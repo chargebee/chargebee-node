@@ -4,6 +4,7 @@
 declare module 'chargebee' {
   export interface Subscription {
     [key: string]: unknown;
+    brand_id?: string;
     id: string;
     currency_code: string;
     plan_id?: string;
@@ -97,7 +98,6 @@ declare module 'chargebee' {
     discounts?: Subscription.Discount[];
     business_entity_id?: string;
     decommissioned: boolean;
-    brand_id?: string;
   }
 
   export namespace Subscription {

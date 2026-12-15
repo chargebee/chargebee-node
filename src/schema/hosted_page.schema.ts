@@ -470,6 +470,9 @@ export type CheckoutOneTimeHostedPageBody = z.infer<
 
 //HostedPage.checkoutOneTimeForItems
 
+const CheckoutOneTimeForItemsHostedPageCheckoutControlsSchema = z.looseObject(
+  {},
+);
 const CheckoutOneTimeForItemsHostedPageCustomerSchema = z.looseObject({
   id: z.string().max(50).optional(),
   email: z.string().email().max(70).optional(),
@@ -713,6 +716,8 @@ const CheckoutOneTimeForItemsHostedPageBodySchema = z.looseObject({
   cancel_url: z.string().max(250).optional(),
   pass_thru_content: z.string().max(2048).optional(),
   allow_offline_payment_methods: z.boolean().optional(),
+  checkout_controls:
+    CheckoutOneTimeForItemsHostedPageCheckoutControlsSchema.optional(),
   customer: CheckoutOneTimeForItemsHostedPageCustomerSchema.optional(),
   invoice: CheckoutOneTimeForItemsHostedPageInvoiceSchema.optional(),
   card: CheckoutOneTimeForItemsHostedPageCardSchema.optional(),
@@ -760,6 +765,7 @@ export type CheckoutOneTimeForItemsHostedPageBody = z.infer<
 
 //HostedPage.checkoutNewForItems
 
+const CheckoutNewForItemsHostedPageCheckoutControlsSchema = z.looseObject({});
 const CheckoutNewForItemsHostedPageSubscriptionSchema = z.looseObject({
   id: z.string().max(50).optional(),
   trial_end: z.number().int().optional(),
@@ -1060,6 +1066,8 @@ const CheckoutNewForItemsHostedPageBodySchema = z.looseObject({
   cancel_url: z.string().max(250).optional(),
   pass_thru_content: z.string().max(2048).optional(),
   show_billing_frequency_selector: z.boolean().optional(),
+  checkout_controls:
+    CheckoutNewForItemsHostedPageCheckoutControlsSchema.optional(),
   allow_offline_payment_methods: z.boolean().optional(),
   subscription: CheckoutNewForItemsHostedPageSubscriptionSchema.optional(),
   customer: CheckoutNewForItemsHostedPageCustomerSchema.optional(),
@@ -1328,6 +1336,9 @@ export type CheckoutExistingHostedPageBody = z.infer<
 
 //HostedPage.checkoutExistingForItems
 
+const CheckoutExistingForItemsHostedPageCheckoutControlsSchema = z.looseObject(
+  {},
+);
 const CheckoutExistingForItemsHostedPageSubscriptionSchema = z.looseObject({
   id: z.string().max(50),
   setup_fee: z.number().int().min(0).optional(),
@@ -1597,6 +1608,8 @@ const CheckoutExistingForItemsHostedPageBodySchema = z.looseObject({
   cancel_url: z.string().max(250).optional(),
   pass_thru_content: z.string().max(2048).optional(),
   show_billing_frequency_selector: z.boolean().optional(),
+  checkout_controls:
+    CheckoutExistingForItemsHostedPageCheckoutControlsSchema.optional(),
   allow_offline_payment_methods: z.boolean().optional(),
   subscription: CheckoutExistingForItemsHostedPageSubscriptionSchema.optional(),
   customer: CheckoutExistingForItemsHostedPageCustomerSchema.optional(),

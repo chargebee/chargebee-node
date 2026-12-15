@@ -3,6 +3,7 @@
 ///<reference path='./filter.d.ts'/>
 declare module 'chargebee' {
   export interface HostedPage {
+    brand_id?: string;
     id?: string;
     type?:
       | 'checkout_new'
@@ -34,7 +35,6 @@ declare module 'chargebee' {
     resource_version?: number;
     checkout_info?: any;
     business_entity_id?: string;
-    brand_id?: string;
   }
 
   export namespace HostedPage {
@@ -307,6 +307,7 @@ declare module 'chargebee' {
       cancel_url?: string;
       pass_thru_content?: string;
       allow_offline_payment_methods?: boolean;
+      checkout_controls?: any;
       customer?: CustomerCheckoutOneTimeForItemsInputParam;
       invoice?: InvoiceCheckoutOneTimeForItemsInputParam;
       card?: CardCheckoutOneTimeForItemsInputParam;
@@ -331,6 +332,7 @@ declare module 'chargebee' {
       cancel_url?: string;
       pass_thru_content?: string;
       show_billing_frequency_selector?: boolean;
+      checkout_controls?: any;
       allow_offline_payment_methods?: boolean;
       subscription?: SubscriptionCheckoutNewForItemsInputParam;
       customer?: CustomerCheckoutNewForItemsInputParam;
@@ -390,6 +392,7 @@ declare module 'chargebee' {
       cancel_url?: string;
       pass_thru_content?: string;
       show_billing_frequency_selector?: boolean;
+      checkout_controls?: any;
       allow_offline_payment_methods?: boolean;
       subscription?: SubscriptionCheckoutExistingForItemsInputParam;
       customer?: CustomerCheckoutExistingForItemsInputParam;

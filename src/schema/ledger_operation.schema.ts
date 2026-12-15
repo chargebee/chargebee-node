@@ -78,8 +78,8 @@ const ListLedgerOperationsLedgerOperationTypeSchema = z.object({
     .optional(),
 });
 const ListLedgerOperationsLedgerOperationSortBySchema = z.looseObject({
-  asc: z.enum(['created_at']).optional(),
-  desc: z.enum(['created_at']).optional(),
+  asc: z.enum(['created_at', 'sequence_number']).optional(),
+  desc: z.enum(['created_at', 'sequence_number']).optional(),
 });
 const ListLedgerOperationsLedgerOperationBodySchema = z.looseObject({
   limit: z.number().int().min(1).max(100).optional(),

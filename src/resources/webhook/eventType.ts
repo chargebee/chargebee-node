@@ -397,6 +397,16 @@ export enum WebhookEventType {
 
   QuoteDeleted = 'quote_deleted',
 
+  QuoteSignatureCancelled = 'quote_signature_cancelled',
+
+  QuoteSignatureCreated = 'quote_signature_created',
+
+  QuoteSignatureDeclined = 'quote_signature_declined',
+
+  QuoteSignatureSigned = 'quote_signature_signed',
+
+  QuoteSignatureUpdated = 'quote_signature_updated',
+
   QuoteUpdated = 'quote_updated',
 
   RecordPurchaseFailed = 'record_purchase_failed',

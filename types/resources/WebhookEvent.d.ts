@@ -68,12 +68,14 @@ declare module 'chargebee' {
     SubscriptionRampDrafted = 'subscription_ramp_drafted',
     ChargebackInitiated = 'chargeback_initiated',
     BusinessRuleCreated = 'business_rule_created',
+    QuoteSignatureUpdated = 'quote_signature_updated',
     VaultTokenUpdated = 'vault_token_updated',
     DunningUpdated = 'dunning_updated',
     EinvoiceCreated = 'einvoice_created',
     OmnichannelSubscriptionItemRecovered = 'omnichannel_subscription_item_recovered',
     ItemEntitlementsUpdated = 'item_entitlements_updated',
     TokenConsumed = 'token_consumed',
+    QuoteSignatureSigned = 'quote_signature_signed',
     HierarchyDeleted = 'hierarchy_deleted',
     VaultTokenDeleted = 'vault_token_deleted',
     SubscriptionCancellationScheduled = 'subscription_cancellation_scheduled',
@@ -160,6 +162,7 @@ declare module 'chargebee' {
     CardDeleted = 'card_deleted',
     OrderReadyToShip = 'order_ready_to_ship',
     SubscriptionMovedOut = 'subscription_moved_out',
+    QuoteSignatureCancelled = 'quote_signature_cancelled',
     PaymentScheduleSchemeCreated = 'payment_schedule_scheme_created',
     BusinessEntityUpdated = 'business_entity_updated',
     SubscriptionScheduledResumptionRemoved = 'subscription_scheduled_resumption_removed',
@@ -224,6 +227,7 @@ declare module 'chargebee' {
     BusinessRuleDeactivated = 'business_rule_deactivated',
     LedgerAccountBalanceUpdated = 'ledger_account_balance_updated',
     VaultTokenCreated = 'vault_token_created',
+    QuoteSignatureCreated = 'quote_signature_created',
     EinvoiceUpdated = 'einvoice_updated',
     CustomerEntitlementsUpdated = 'customer_entitlements_updated',
     PaymentSourceExpired = 'payment_source_expired',
@@ -255,6 +259,7 @@ declare module 'chargebee' {
     ItemPriceEntitlementsRemoved = 'item_price_entitlements_removed',
     SalesOrderUpdated = 'sales_order_updated',
     OmnichannelSubscriptionItemDunningStarted = 'omnichannel_subscription_item_dunning_started',
+    QuoteSignatureDeclined = 'quote_signature_declined',
     OmnichannelSubscriptionItemChangeScheduled = 'omnichannel_subscription_item_change_scheduled',
     PendingInvoiceUpdated = 'pending_invoice_updated',
     QuoteUpdated = 'quote_updated',
@@ -343,12 +348,14 @@ declare module 'chargebee' {
     [WebhookEventType.SubscriptionRampDrafted]: SubscriptionRampDraftedContent;
     [WebhookEventType.ChargebackInitiated]: ChargebackInitiatedContent;
     [WebhookEventType.BusinessRuleCreated]: BusinessRuleCreatedContent;
+    [WebhookEventType.QuoteSignatureUpdated]: QuoteSignatureUpdatedContent;
     [WebhookEventType.VaultTokenUpdated]: VaultTokenUpdatedContent;
     [WebhookEventType.DunningUpdated]: DunningUpdatedContent;
     [WebhookEventType.EinvoiceCreated]: EinvoiceCreatedContent;
     [WebhookEventType.OmnichannelSubscriptionItemRecovered]: OmnichannelSubscriptionItemRecoveredContent;
     [WebhookEventType.ItemEntitlementsUpdated]: ItemEntitlementsUpdatedContent;
     [WebhookEventType.TokenConsumed]: TokenConsumedContent;
+    [WebhookEventType.QuoteSignatureSigned]: QuoteSignatureSignedContent;
     [WebhookEventType.HierarchyDeleted]: HierarchyDeletedContent;
     [WebhookEventType.VaultTokenDeleted]: VaultTokenDeletedContent;
     [WebhookEventType.SubscriptionCancellationScheduled]: SubscriptionCancellationScheduledContent;
@@ -435,6 +442,7 @@ declare module 'chargebee' {
     [WebhookEventType.CardDeleted]: CardDeletedContent;
     [WebhookEventType.OrderReadyToShip]: OrderReadyToShipContent;
     [WebhookEventType.SubscriptionMovedOut]: SubscriptionMovedOutContent;
+    [WebhookEventType.QuoteSignatureCancelled]: QuoteSignatureCancelledContent;
     [WebhookEventType.PaymentScheduleSchemeCreated]: PaymentScheduleSchemeCreatedContent;
     [WebhookEventType.BusinessEntityUpdated]: BusinessEntityUpdatedContent;
     [WebhookEventType.SubscriptionScheduledResumptionRemoved]: SubscriptionScheduledResumptionRemovedContent;
@@ -499,6 +507,7 @@ declare module 'chargebee' {
     [WebhookEventType.BusinessRuleDeactivated]: BusinessRuleDeactivatedContent;
     [WebhookEventType.LedgerAccountBalanceUpdated]: LedgerAccountBalanceUpdatedContent;
     [WebhookEventType.VaultTokenCreated]: VaultTokenCreatedContent;
+    [WebhookEventType.QuoteSignatureCreated]: QuoteSignatureCreatedContent;
     [WebhookEventType.EinvoiceUpdated]: EinvoiceUpdatedContent;
     [WebhookEventType.CustomerEntitlementsUpdated]: CustomerEntitlementsUpdatedContent;
     [WebhookEventType.PaymentSourceExpired]: PaymentSourceExpiredContent;
@@ -530,6 +539,7 @@ declare module 'chargebee' {
     [WebhookEventType.ItemPriceEntitlementsRemoved]: ItemPriceEntitlementsRemovedContent;
     [WebhookEventType.SalesOrderUpdated]: SalesOrderUpdatedContent;
     [WebhookEventType.OmnichannelSubscriptionItemDunningStarted]: OmnichannelSubscriptionItemDunningStartedContent;
+    [WebhookEventType.QuoteSignatureDeclined]: QuoteSignatureDeclinedContent;
     [WebhookEventType.OmnichannelSubscriptionItemChangeScheduled]: OmnichannelSubscriptionItemChangeScheduledContent;
     [WebhookEventType.PendingInvoiceUpdated]: PendingInvoiceUpdatedContent;
     [WebhookEventType.QuoteUpdated]: QuoteUpdatedContent;
@@ -937,6 +947,9 @@ declare module 'chargebee' {
   export type BusinessRuleCreatedContent = {
     business_rule: BusinessRule;
   };
+  export type QuoteSignatureUpdatedContent = {
+    cpq_quote_signature: CpqQuoteSignature;
+  };
   export type VaultTokenUpdatedContent = {
     vaulted_payment_method: VaultedPaymentMethod;
   };
@@ -966,6 +979,9 @@ declare module 'chargebee' {
   };
   export type TokenConsumedContent = {
     token: Token;
+  };
+  export type QuoteSignatureSignedContent = {
+    cpq_quote_signature: CpqQuoteSignature;
   };
   export type HierarchyDeletedContent = {
     customer: Customer;
@@ -1216,6 +1232,8 @@ declare module 'chargebee' {
     subscription: Subscription;
 
     card: Card;
+
+    payment_intent: PaymentIntent;
   };
   export type CreditNoteDeletedContent = {
     credit_note: CreditNote;
@@ -1417,6 +1435,9 @@ declare module 'chargebee' {
   export type SubscriptionMovedOutContent = {
     subscription: Subscription;
   };
+  export type QuoteSignatureCancelledContent = {
+    cpq_quote_signature: CpqQuoteSignature;
+  };
   export type PaymentScheduleSchemeCreatedContent = {
     payment_schedule_scheme: PaymentScheduleScheme;
   };
@@ -1442,6 +1463,8 @@ declare module 'chargebee' {
     subscription: Subscription;
 
     card: Card;
+
+    payment_intent: PaymentIntent;
   };
   export type FeatureArchivedContent = {
     feature: Feature;
@@ -1602,6 +1625,8 @@ declare module 'chargebee' {
     subscription: Subscription;
 
     card: Card;
+
+    payment_intent: PaymentIntent;
   };
   export type SubscriptionCanceledWithBackdatingContent = {
     subscription: Subscription;
@@ -1773,6 +1798,9 @@ declare module 'chargebee' {
   export type VaultTokenCreatedContent = {
     vaulted_payment_method: VaultedPaymentMethod;
   };
+  export type QuoteSignatureCreatedContent = {
+    cpq_quote_signature: CpqQuoteSignature;
+  };
   export type EinvoiceUpdatedContent = {
     einvoice: Einvoice;
   };
@@ -1909,6 +1937,9 @@ declare module 'chargebee' {
     omnichannel_subscription_item: OmnichannelSubscriptionItem;
 
     customer: Customer;
+  };
+  export type QuoteSignatureDeclinedContent = {
+    cpq_quote_signature: CpqQuoteSignature;
   };
   export type OmnichannelSubscriptionItemChangeScheduledContent = {
     omnichannel_subscription_item: OmnichannelSubscriptionItem;

@@ -4,6 +4,7 @@
 declare module 'chargebee' {
   export interface CreditNote {
     [key: string]: unknown;
+    brand_id?: string;
     id: string;
     customer_id: string;
     subscription_id?: string;
@@ -62,7 +63,6 @@ declare module 'chargebee' {
     create_reason_code?: string;
     vat_number_prefix?: string;
     business_entity_id?: string;
-    brand_id?: string;
     shipping_address?: CreditNote.ShippingAddress;
     billing_address?: CreditNote.BillingAddress;
     einvoice?: CreditNote.Einvoice;

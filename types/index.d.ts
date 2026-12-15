@@ -91,6 +91,7 @@
 ///<reference path='./resources/LedgerOperation.d.ts' />
 ///<reference path='./resources/Metadata.d.ts' />
 ///<reference path='./resources/Meter.d.ts' />
+///<reference path='./resources/MeterConfiguration.d.ts' />
 ///<reference path='./resources/MeteredFeature.d.ts' />
 ///<reference path='./resources/NonSubscription.d.ts' />
 ///<reference path='./resources/OfferEvent.d.ts' />
@@ -352,6 +353,7 @@ declare module 'chargebee' {
     couponSet: CouponSet.CouponSetResource;
     creditNote: CreditNote.CreditNoteResource;
     creditRate: CreditRate.CreditRateResource;
+    creditRateOverride: CreditRateOverride.CreditRateOverrideResource;
     creditUnit: CreditUnit.CreditUnitResource;
     currency: Currency.CurrencyResource;
     customer: Customer.CustomerResource;
@@ -379,8 +381,10 @@ declare module 'chargebee' {
     itemFamily: ItemFamily.ItemFamilyResource;
     itemPrice: ItemPrice.ItemPriceResource;
     ledgerAccountBalance: LedgerAccountBalance.LedgerAccountBalanceResource;
+    ledgerEntry: LedgerEntry.LedgerEntryResource;
     ledgerOperation: LedgerOperation.LedgerOperationResource;
     meter: Meter.MeterResource;
+    meterConfiguration: MeterConfiguration.MeterConfigurationResource;
     meteredFeature: MeteredFeature.MeteredFeatureResource;
     nonSubscription: NonSubscription.NonSubscriptionResource;
     offerEvent: OfferEvent.OfferEventResource;

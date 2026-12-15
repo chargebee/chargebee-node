@@ -96,6 +96,7 @@ declare module 'chargebee' {
     ledger_operation: LedgerOperation;
     metadata: Metadata;
     meter: Meter;
+    meter_configuration: MeterConfiguration;
     metered_feature: MeteredFeature;
     non_subscription: NonSubscription;
     offer_event: OfferEvent;

@@ -916,6 +916,8 @@ export interface PaymentFailedContent {
   Subscription: import('chargebee').Subscription;
 
   Card: import('chargebee').Card;
+
+  PaymentIntent: import('chargebee').PaymentIntent;
 }
 
 export interface PaymentInitiatedContent {
@@ -928,6 +930,8 @@ export interface PaymentInitiatedContent {
   Subscription: import('chargebee').Subscription;
 
   Card: import('chargebee').Card;
+
+  PaymentIntent: import('chargebee').PaymentIntent;
 }
 
 export interface PaymentIntentCreatedContent {
@@ -1024,6 +1028,8 @@ export interface PaymentSucceededContent {
   Subscription: import('chargebee').Subscription;
 
   Card: import('chargebee').Card;
+
+  PaymentIntent: import('chargebee').PaymentIntent;
 }
 
 export interface PendingInvoiceCreatedContent {
@@ -1114,6 +1120,26 @@ export interface QuoteCreatedContent {
 
 export interface QuoteDeletedContent {
   Quote: import('chargebee').Quote;
+}
+
+export interface QuoteSignatureCancelledContent {
+  CpqQuoteSignature: import('chargebee').CpqQuoteSignature;
+}
+
+export interface QuoteSignatureCreatedContent {
+  CpqQuoteSignature: import('chargebee').CpqQuoteSignature;
+}
+
+export interface QuoteSignatureDeclinedContent {
+  CpqQuoteSignature: import('chargebee').CpqQuoteSignature;
+}
+
+export interface QuoteSignatureSignedContent {
+  CpqQuoteSignature: import('chargebee').CpqQuoteSignature;
+}
+
+export interface QuoteSignatureUpdatedContent {
+  CpqQuoteSignature: import('chargebee').CpqQuoteSignature;
 }
 
 export interface QuoteUpdatedContent {
@@ -2092,6 +2118,16 @@ export type WebhookContentMap = {
   [WebhookEventType.QuoteCreated]: QuoteCreatedContent;
 
   [WebhookEventType.QuoteDeleted]: QuoteDeletedContent;
+
+  [WebhookEventType.QuoteSignatureCancelled]: QuoteSignatureCancelledContent;
+
+  [WebhookEventType.QuoteSignatureCreated]: QuoteSignatureCreatedContent;
+
+  [WebhookEventType.QuoteSignatureDeclined]: QuoteSignatureDeclinedContent;
+
+  [WebhookEventType.QuoteSignatureSigned]: QuoteSignatureSignedContent;
+
+  [WebhookEventType.QuoteSignatureUpdated]: QuoteSignatureUpdatedContent;
 
   [WebhookEventType.QuoteUpdated]: QuoteUpdatedContent;
 

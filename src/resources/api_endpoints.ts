@@ -121,6 +121,7 @@ interface Endpoints {
   groupByRecommendation: EndpointTuple[];
   usageEvent: EndpointTuple[];
   meteredFeature: EndpointTuple[];
+  meterConfiguration: EndpointTuple[];
   customDataSchema: EndpointTuple[];
   customData: EndpointTuple[];
   usageFile: EndpointTuple[];
@@ -2564,7 +2565,9 @@ export const Endpoints: Endpoints = {
       false,
       null,
       false,
-      {},
+      {
+        checkout_controls: 0,
+      },
       {
         isIdempotent: true,
       },
@@ -2577,7 +2580,9 @@ export const Endpoints: Endpoints = {
       false,
       null,
       false,
-      {},
+      {
+        checkout_controls: 0,
+      },
       {
         isIdempotent: true,
       },
@@ -2603,7 +2608,9 @@ export const Endpoints: Endpoints = {
       false,
       null,
       false,
-      {},
+      {
+        checkout_controls: 0,
+      },
       {
         isIdempotent: true,
       },
@@ -5470,6 +5477,47 @@ export const Endpoints: Endpoints = {
       },
     ],
   ],
+  meterConfiguration: [
+    [
+      'meterConfigurationsForMeteredFeature',
+      'GET',
+      '/metered_features',
+      '/meter_configurations',
+      true,
+      null,
+      false,
+      {},
+      {},
+    ],
+    [
+      'upsertMeterConfigurations',
+      'POST',
+      '/metered_features',
+      '/meter_configurations',
+      true,
+      null,
+      false,
+      {
+        value: 1,
+      },
+      {
+        isIdempotent: true,
+      },
+    ],
+    [
+      'removeMeterConfigurations',
+      'POST',
+      '/metered_features',
+      '/meter_configurations/remove',
+      true,
+      null,
+      false,
+      {},
+      {
+        isIdempotent: true,
+      },
+    ],
+  ],
   customDataSchema: [],
   customData: [],
   usageFile: [
@@ -6056,6 +6104,32 @@ export const Endpoints: Endpoints = {
       {},
     ],
     [
+      'cancelScheduledCreditRateChange',
+      'POST',
+      '/metered_features',
+      '/cancel_scheduled_credit_rate_change',
+      true,
+      null,
+      false,
+      {},
+      {
+        isIdempotent: true,
+      },
+    ],
+    [
+      'listCreditRateVersionsForMeteredFeature',
+      'GET',
+      '/metered_features',
+      '/credit_rate_versions',
+      true,
+      null,
+      false,
+      {},
+      {},
+    ],
+  ],
+  creditRateOverride: [
+    [
       'setCreditRateOverride',
       'POST',
       '/metered_features',
@@ -6093,18 +6167,19 @@ export const Endpoints: Endpoints = {
       },
     ],
     [
-      'listCreditRateVersionsForMeteredFeature',
-      'GET',
+      'cancelScheduledCreditRateOverrideChange',
+      'POST',
       '/metered_features',
-      '/credit_rate_versions',
+      '/cancel_scheduled_credit_rate_override_change',
       true,
       null,
       false,
       {},
-      {},
+      {
+        isIdempotent: true,
+      },
     ],
   ],
-  creditRateOverride: [],
   subscriptionCreditRate: [
     [
       'listSubscriptionCreditRatesForSubscription',
@@ -6245,7 +6320,19 @@ export const Endpoints: Endpoints = {
       {},
     ],
   ],
-  ledgerEntry: [],
+  ledgerEntry: [
+    [
+      'listLedgerEntries',
+      'GET',
+      '/ledger_entries',
+      null,
+      false,
+      null,
+      false,
+      {},
+      {},
+    ],
+  ],
   promotionalGrant: [
     [
       'promotionalGrants',

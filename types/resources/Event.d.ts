@@ -86,12 +86,14 @@ declare module 'chargebee' {
       SubscriptionRampDraftedContent &
       ChargebackInitiatedContent &
       BusinessRuleCreatedContent &
+      QuoteSignatureUpdatedContent &
       VaultTokenUpdatedContent &
       DunningUpdatedContent &
       EinvoiceCreatedContent &
       OmnichannelSubscriptionItemRecoveredContent &
       ItemEntitlementsUpdatedContent &
       TokenConsumedContent &
+      QuoteSignatureSignedContent &
       HierarchyDeletedContent &
       VaultTokenDeletedContent &
       SubscriptionCancellationScheduledContent &
@@ -178,6 +180,7 @@ declare module 'chargebee' {
       CardDeletedContent &
       OrderReadyToShipContent &
       SubscriptionMovedOutContent &
+      QuoteSignatureCancelledContent &
       PaymentScheduleSchemeCreatedContent &
       BusinessEntityUpdatedContent &
       SubscriptionScheduledResumptionRemovedContent &
@@ -242,6 +245,7 @@ declare module 'chargebee' {
       BusinessRuleDeactivatedContent &
       LedgerAccountBalanceUpdatedContent &
       VaultTokenCreatedContent &
+      QuoteSignatureCreatedContent &
       EinvoiceUpdatedContent &
       CustomerEntitlementsUpdatedContent &
       PaymentSourceExpiredContent &
@@ -273,6 +277,7 @@ declare module 'chargebee' {
       ItemPriceEntitlementsRemovedContent &
       SalesOrderUpdatedContent &
       OmnichannelSubscriptionItemDunningStartedContent &
+      QuoteSignatureDeclinedContent &
       OmnichannelSubscriptionItemChangeScheduledContent &
       PendingInvoiceUpdatedContent &
       QuoteUpdatedContent &
