@@ -1,5 +1,5 @@
 // Generated Zod schemas: CreditRate
-// Actions: createCreditRate, updateCreditRate, setCreditRateOverride, retrieveCreditRateOverride, removeCreditRateOverride, listCreditRateVersionsForMeteredFeature
+// Actions: createCreditRate, updateCreditRate, cancelScheduledCreditRateChange, listCreditRateVersionsForMeteredFeature
 // Do not edit manually – regenerate via sdk-generator
 
 import { z } from 'zod';
@@ -22,6 +22,7 @@ export type CreateCreditRateCreditRateBody = z.infer<
 
 const UpdateCreditRateCreditRateBodySchema = z.looseObject({
   change_option: z.enum(['grandfathered', 'end_of_term', 'immediately']),
+  effective_from: z.number().int().optional(),
   conversion_model: z.enum(['unit', 'package']).optional(),
   package_size: z.number().min(1.0e-9).max(1000000000).optional(),
   credit_cost: z.number().min(0).max(1000000000).optional(),
@@ -32,39 +33,14 @@ export type UpdateCreditRateCreditRateBody = z.infer<
   typeof UpdateCreditRateCreditRateBodySchema
 >;
 
-//CreditRate.setCreditRateOverride
+//CreditRate.cancelScheduledCreditRateChange
 
-const SetCreditRateOverrideCreditRateBodySchema = z.looseObject({
-  subscription_id: z.string().max(50),
-  conversion_model: z.enum(['unit', 'package']),
-  package_size: z.number().min(1.0e-9).max(1000000000).optional(),
-  credit_cost: z.number().min(0).max(1000000000),
-  note: z.string().max(500).optional(),
+const CancelScheduledCreditRateChangeCreditRateBodySchema = z.looseObject({
+  version: z.number().int(),
 });
-export { SetCreditRateOverrideCreditRateBodySchema };
-export type SetCreditRateOverrideCreditRateBody = z.infer<
-  typeof SetCreditRateOverrideCreditRateBodySchema
->;
-
-//CreditRate.retrieveCreditRateOverride
-
-const RetrieveCreditRateOverrideCreditRateBodySchema = z.looseObject({
-  subscription_id: z.string().max(50),
-});
-export { RetrieveCreditRateOverrideCreditRateBodySchema };
-export type RetrieveCreditRateOverrideCreditRateBody = z.infer<
-  typeof RetrieveCreditRateOverrideCreditRateBodySchema
->;
-
-//CreditRate.removeCreditRateOverride
-
-const RemoveCreditRateOverrideCreditRateBodySchema = z.looseObject({
-  subscription_id: z.string().max(50),
-  note: z.string().max(500).optional(),
-});
-export { RemoveCreditRateOverrideCreditRateBodySchema };
-export type RemoveCreditRateOverrideCreditRateBody = z.infer<
-  typeof RemoveCreditRateOverrideCreditRateBodySchema
+export { CancelScheduledCreditRateChangeCreditRateBodySchema };
+export type CancelScheduledCreditRateChangeCreditRateBody = z.infer<
+  typeof CancelScheduledCreditRateChangeCreditRateBodySchema
 >;
 
 //CreditRate.listCreditRateVersionsForMeteredFeature

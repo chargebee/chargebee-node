@@ -21,5 +21,8 @@ declare module 'chargebee' {
     provider_document_id?: string;
     created_at: number;
     modified_at: number;
+    quote_id: string;
+    quote_version: number;
+    customer_id: string;
   }
 }

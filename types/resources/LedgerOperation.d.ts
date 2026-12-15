@@ -29,6 +29,7 @@ declare module 'chargebee' {
     created_at: number;
     modified_at: number;
     metadata?: any;
+    sequence_number: number;
   }
 
   export namespace LedgerOperation {

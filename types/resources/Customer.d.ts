@@ -4,6 +4,7 @@
 declare module 'chargebee' {
   export interface Customer {
     [key: string]: unknown;
+    brand_id?: string;
     id: string;
     first_name?: string;
     last_name?: string;
@@ -83,7 +84,6 @@ declare module 'chargebee' {
     vat_number_prefix?: string;
     entity_identifier_scheme?: string;
     entity_identifier_standard?: string;
-    brand_id?: string;
   }
 
   export namespace Customer {

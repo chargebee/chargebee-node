@@ -21,6 +21,8 @@ declare module 'chargebee' {
     created_by?: string;
     created_at?: number;
     updated_by?: string;
+    version_status?: 'scheduled' | 'current' | 'superseded';
+    scheduled_credit_rate?: CreditRate.ScheduledCreditRate;
   }
 
   export namespace CreditRate {
@@ -42,23 +44,11 @@ declare module 'chargebee' {
         headers?: ChargebeeRequestHeader,
       ): Promise<ChargebeeResponse<RetrieveCreditRateResponse>>;
 
-      setCreditRateOverride(
+      cancelScheduledCreditRateChange(
         metered_feature_id: string,
-        input: SetCreditRateOverrideInputParam,
+        input: CancelScheduledCreditRateChangeInputParam,
         headers?: ChargebeeRequestHeader,
-      ): Promise<ChargebeeResponse<SetCreditRateOverrideResponse>>;
-
-      retrieveCreditRateOverride(
-        metered_feature_id: string,
-        input: RetrieveCreditRateOverrideInputParam,
-        headers?: ChargebeeRequestHeader,
-      ): Promise<ChargebeeResponse<RetrieveCreditRateOverrideResponse>>;
-
-      removeCreditRateOverride(
-        metered_feature_id: string,
-        input: RemoveCreditRateOverrideInputParam,
-        headers?: ChargebeeRequestHeader,
-      ): Promise<ChargebeeResponse<RemoveCreditRateOverrideResponse>>;
+      ): Promise<ChargebeeResponse<CancelScheduledCreditRateChangeResponse>>;
 
       listCreditRateVersionsForMeteredFeature(
         metered_feature_id: string,
@@ -81,16 +71,8 @@ declare module 'chargebee' {
       credit_rate: CreditRate;
     }
 
-    export interface SetCreditRateOverrideResponse {
-      credit_rate_override: CreditRateOverride;
-    }
-
-    export interface RetrieveCreditRateOverrideResponse {
-      credit_rate_override: CreditRateOverride;
-    }
-
-    export interface RemoveCreditRateOverrideResponse {
-      credit_rate_override: CreditRateOverride;
+    export interface CancelScheduledCreditRateChangeResponse {
+      credit_rate: CreditRate;
     }
 
     export interface ListCreditRateVersionsForMeteredFeatureResponse {
@@ -98,6 +80,25 @@ declare module 'chargebee' {
       next_offset?: string;
     }
 
+    export interface ScheduledCreditRate {
+      id: string;
+      metered_feature_id: string;
+      credit_unit_id: string;
+      unit?: string;
+      status?: 'active' | 'archived';
+      conversion_model?: 'unit' | 'package';
+      package_size?: number;
+      credit_cost?: number;
+      change_option?: 'grandfathered' | 'end_of_term' | 'immediately';
+      effective_from?: number;
+      effective_to?: number;
+      version?: number;
+      updated_at?: number;
+      note?: string;
+      created_by?: string;
+      created_at?: number;
+      updated_by?: string;
+    }
     // REQUEST PARAMS
     //---------------
 
@@ -110,24 +111,14 @@ declare module 'chargebee' {
     }
     export interface UpdateCreditRateInputParam {
       change_option: 'grandfathered' | 'end_of_term' | 'immediately';
+      effective_from?: number;
       conversion_model?: 'unit' | 'package';
       package_size?: number;
       credit_cost?: number;
       note?: string;
     }
-    export interface SetCreditRateOverrideInputParam {
-      subscription_id: string;
-      conversion_model: 'unit' | 'package';
-      package_size?: number;
-      credit_cost: number;
-      note?: string;
-    }
-    export interface RetrieveCreditRateOverrideInputParam {
-      subscription_id: string;
-    }
-    export interface RemoveCreditRateOverrideInputParam {
-      subscription_id: string;
-      note?: string;
+    export interface CancelScheduledCreditRateChangeInputParam {
+      version: number;
     }
     export interface ListCreditRateVersionsForMeteredFeatureInputParam {
       limit?: number;

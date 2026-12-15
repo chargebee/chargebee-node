@@ -4,6 +4,7 @@
 declare module 'chargebee' {
   export interface Invoice {
     [key: string]: unknown;
+    brand_id?: string;
     id: string;
     customer_id: string;
     payment_owner?: string;
@@ -81,7 +82,6 @@ declare module 'chargebee' {
     vat_number_prefix?: string;
     channel?: ChannelEnum;
     business_entity_id?: string;
-    brand_id?: string;
     site_details_at_creation?: Invoice.SiteDetailsAtCreation;
   }
 

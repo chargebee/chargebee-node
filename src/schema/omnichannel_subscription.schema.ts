@@ -106,8 +106,11 @@ const ListOmnichannelSubscriptionIdAtSourceSchema = z.object({
     .optional(),
 });
 const ListOmnichannelSubscriptionUpdatedAtSchema = z.object({
-  after: z
-    .union([z.number().int(), z.string().regex(RegExp('^\\d{10}$'))])
+  between: z
+    .union([
+      z.array(z.number().int().optional()).min(2).max(2),
+      z.string().regex(RegExp('^\\[\\d{10},\\d{10}\\]$')),
+    ])
     .optional(),
   before: z
     .union([z.number().int(), z.string().regex(RegExp('^\\d{10}$'))])
@@ -115,16 +118,16 @@ const ListOmnichannelSubscriptionUpdatedAtSchema = z.object({
   on: z
     .union([z.number().int(), z.string().regex(RegExp('^\\d{10}$'))])
     .optional(),
-  between: z
-    .union([
-      z.array(z.number().int().optional()).min(2).max(2),
-      z.string().regex(RegExp('^\\[\\d{10},\\d{10}\\]$')),
-    ])
+  after: z
+    .union([z.number().int(), z.string().regex(RegExp('^\\d{10}$'))])
     .optional(),
 });
 const ListOmnichannelSubscriptionPurchasedAtSchema = z.object({
-  after: z
-    .union([z.number().int(), z.string().regex(RegExp('^\\d{10}$'))])
+  between: z
+    .union([
+      z.array(z.number().int().optional()).min(2).max(2),
+      z.string().regex(RegExp('^\\[\\d{10},\\d{10}\\]$')),
+    ])
     .optional(),
   before: z
     .union([z.number().int(), z.string().regex(RegExp('^\\d{10}$'))])
@@ -132,11 +135,8 @@ const ListOmnichannelSubscriptionPurchasedAtSchema = z.object({
   on: z
     .union([z.number().int(), z.string().regex(RegExp('^\\d{10}$'))])
     .optional(),
-  between: z
-    .union([
-      z.array(z.number().int().optional()).min(2).max(2),
-      z.string().regex(RegExp('^\\[\\d{10},\\d{10}\\]$')),
-    ])
+  after: z
+    .union([z.number().int(), z.string().regex(RegExp('^\\d{10}$'))])
     .optional(),
 });
 const ListOmnichannelSubscriptionSortBySchema = z.looseObject({

@@ -3,6 +3,7 @@
 
 declare module 'chargebee' {
   export interface PaymentIntent {
+    brand_id?: string;
     id: string;
     status: 'inited' | 'in_progress' | 'authorized' | 'consumed' | 'expired';
     currency_code?: string;
@@ -89,7 +90,6 @@ declare module 'chargebee' {
     payment_attempts?: PaymentIntent.PaymentAttempt[];
     payment_intent_metadata?: PaymentIntent.PaymentIntentMetadata;
     business_entity_id?: string;
-    brand_id?: string;
   }
 
   export namespace PaymentIntent {
