@@ -150,7 +150,7 @@ export function serialize(paramObj: any) {
       let old_key = key;
       let child_key: string;
       for (child_key in value) {
-        key = key + '[' + child_key + ']';
+        key = old_key + '[' + child_key + ']';
         paramObj[key] = (value as any)[child_key];
         if (arrayOperators.includes(child_key)) {
           paramObj[key] = JSON.stringify((value as any)[child_key]);
