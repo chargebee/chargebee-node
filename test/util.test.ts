@@ -227,6 +227,27 @@ describe('serialize - GET query string', () => {
       'billing_address[city]': 'Walnut',
     });
   });
+
+  it('should keep the parent key for each of several filter operators', () => {
+    const params = {
+      created_at: { after: 1704067200, before: 1717199999 },
+      limit: 5,
+    };
+    const query = decodeURIComponent(encodeListParams(serialize(params)));
+
+    expect(query).to.equal(
+      'limit=5&created_at[after]=1704067200&created_at[before]=1717199999',
+    );
+  });
+
+  it('should flatten every attribute of a sub-resource', () => {
+    expect(
+      serialize({ billing_address: { city: 'Walnut', state: 'CA' } }),
+    ).to.deep.equal({
+      'billing_address[city]': 'Walnut',
+      'billing_address[state]': 'CA',
+    });
+  });
 });
 
 describe('encodeListParams', () => {
